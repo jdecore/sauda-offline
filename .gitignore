@@ -1,0 +1,17 @@
+.nsh/
+target/
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+
+# Model artifacts are downloaded/runtime files, never committed.
+*.gguf
+*.safetensors
+adapter/
+keys/
+
+# Colab evidence stays in results/ (small JSON/MD), not large zips.
+run-evidence-*.zip

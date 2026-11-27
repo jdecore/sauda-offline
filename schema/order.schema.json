@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jdecore/sauda-offline/schema/order.schema.json",
+  "title": "Sauda rice-trade order",
+  "description": "Strict extraction target for one WhatsApp rice-trade order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lang",
+    "buyer_country",
+    "variety",
+    "grade",
+    "quantity",
+    "unit",
+    "destination_port",
+    "incoterm",
+    "deadline",
+    "payment",
+    "original_message"
+  ],
+  "properties": {
+    "lang": {
+      "type": "string",
+      "enum": ["roman-urdu", "urdu", "zh", "es"]
+    },
+    "buyer_country": {
+      "type": "string",
+      "minLength": 2,
+      "description": "ISO 3166-1 alpha-2 country of the buyer."
+    },
+    "variety": {
+      "type": ["string", "null"],
+      "enum": ["1121 steam", "Super Basmati", "KSK-133", "IRRI-6", "parboiled", null]
+    },
+    "grade": {
+      "type": ["string", "null"],
+      "enum": ["25% broken", "moisture <=14%", "aged 1-2y", null]
+    },
+    "quantity": {
+      "type": ["number", "null"],
+      "exclusiveMinimum": 0
+    },
+    "unit": {
+      "type": ["string", "null"],
+      "enum": ["bori", "maund", "kg", "MT", "container", null]
+    },
+    "destination_port": {
+      "type": ["string", "null"],
+      "enum": ["Karachi", "Port Qasim", "Valencia", "Shanghai", "Buenaventura", null]
+    },
+    "incoterm": {
+      "type": ["string", "null"],
+      "enum": ["FOB", "CIF", "EXW", null]
+    },
+    "deadline": {
+      "type": ["string", "null"],
+      "description": "Deadline as written in the message, normalized to YYYY-MM-DD when a date is explicit."
+    },
+    "payment": {
+      "type": ["string", "null"],
+      "enum": ["LC", "TT", "Easypaisa", "JazzCash", null]
+    },
+    "original_message": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
