@@ -35,3 +35,8 @@
   unsloth/zoo (`--no-deps`) → `transformers==5.2.0` → `trl==0.22.2` (`--no-deps`) →
   kernels → torchao. `huggingface_hub>=1.3.0` because transformers 5.2.0 requires it;
   `datasets==4.3.0` accepts hub `<2`. L4 GPU works, not only T4.
+- 2026-11-27 — Next Colab error: `load_image` got the chat prompt ("Incorrect padding").
+  Transformers 5 returns Qwen3.5 via a multimodal Processor, so `tokenizer(text, ...)`
+  lands in `images=`. Both notebooks now unwrap
+  `tokenizer = getattr(tokenizer, "tokenizer", tokenizer)` right after model load and
+  call `tokenizer(text=text, ...)` in `answer()`. Text-only model, so no vision path.

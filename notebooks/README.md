@@ -13,6 +13,13 @@ Qwen3.5 requires **transformers v5**: the install cell pins `transformers==5.2.0
 asks to restart after the install, restart and continue; a T4, L4 or better GPU all
 work.
 
+Transformers 5 returns Qwen3.5 through a **multimodal Processor**. Sauda is
+text-only, so both notebooks immediately keep its tokenizer
+(`tokenizer = getattr(tokenizer, "tokenizer", tokenizer)`). Without that, a
+positional prompt is read as `images=` and `load_image()` fails with
+`Incorrect padding`. The helper `answer()` also calls `tokenizer(text=text, ...)`
+explicitly. Keep both changes when editing a notebook by hand.
+
 ## Runbook C (Colab)
 
 1. <https://colab.research.google.com> -> File -> Upload notebook -> `train_sauda.ipynb`

@@ -250,7 +250,13 @@ for candidate in [PRIMARY_MODEL, FALLBACK_MODEL]:
     except Exception as exc:
         print("Failed:", candidate, "->", type(exc).__name__, exc)
 assert model is not None, "Both model ids failed. Check the Unsloth release notes / model id."
-print("Loaded:", model_id)'''),
+print("Loaded:", model_id)
+
+# Qwen3.5 is exposed through a multimodal Processor in transformers 5. Sauda is
+# text-only, so keep its tokenizer: with a Processor, a positional string is read
+# as `images=` and load_image() fails with "Incorrect padding".
+tokenizer = getattr(tokenizer, "tokenizer", tokenizer)
+print("Tokenizer in use:", type(tokenizer).__name__)'''),
     md("## 6. Apply LoRA (r=16, alpha=16)"),
     code(r'''model = FastLanguageModel.get_peft_model(
     model,
@@ -326,7 +332,7 @@ The final assistant message is never part of the input."""),
 def answer(messages):
     text = tokenizer.apply_chat_template(messages, tokenize=False,
                                          add_generation_prompt=True, enable_thinking=False)
-    inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(model.device)
+    inputs = tokenizer(text=text, return_tensors="pt", add_special_tokens=False).to(model.device)
     with torch.inference_mode():
         out = model.generate(**inputs, **GENERATION, pad_token_id=tokenizer.eos_token_id)
     return tokenizer.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
@@ -607,6 +613,11 @@ for candidate in [BASE_MODEL, FALLBACK]:
         print("Failed", candidate, exc)
 assert model is not None
 
+# Same text-tokenizer unwrap as the training notebook: keep positional text from
+# being interpreted as an image by the multimodal Processor.
+tokenizer = getattr(tokenizer, "tokenizer", tokenizer)
+print("Tokenizer in use:", type(tokenizer).__name__)
+
 if HAS_ADAPTER:
     from peft import PeftModel
     model = PeftModel.from_pretrained(model, str(ADAPTER))
@@ -631,7 +642,7 @@ GENERATION = {"max_new_tokens": 256, "do_sample": False}
 def answer(messages):
     text = tokenizer.apply_chat_template(messages, tokenize=False,
                                          add_generation_prompt=True, enable_thinking=False)
-    inputs = tokenizer(text, return_tensors="pt", add_special_tokens=False).to(model.device)
+    inputs = tokenizer(text=text, return_tensors="pt", add_special_tokens=False).to(model.device)
     with torch.inference_mode():
         out = model.generate(**inputs, **GENERATION, pad_token_id=tokenizer.eos_token_id)
     return tokenizer.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
