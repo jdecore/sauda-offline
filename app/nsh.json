@@ -1,0 +1,15 @@
+{
+  "name": "Sauda",
+  "id": "com.sauda.offline",
+  "version": "1.0.0",
+  "build": 1,
+  "appearance": "dark",
+  "window": {
+    "title": "Sauda — offline rice orders",
+    "defaultSize": { "width": 460, "height": 900 },
+    "minSize": { "width": 360, "height": 640 }
+  },
+  "android": {
+    "usesCleartextTraffic": true
+  }
+}

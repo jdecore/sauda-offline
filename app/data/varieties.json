@@ -1,0 +1,68 @@
+{
+  "note": "Qualitative reference only. No market statistics or measured claims. Used by the app's Varieties tab and by reply templates.",
+  "pakistani": [
+    {
+      "name": "Super Basmati",
+      "type": "Aromatic long-grain basmati",
+      "grain": "Extra-long, slender",
+      "aroma": "Strong, natural",
+      "broken_grade": "Often traded as 25% broken; moisture <=14% and aged 1-2y are separate grade options",
+      "uses": "Biryani, pulao, plain rice",
+      "why_buyers_ask": "The recognisable basmati name in Spain and Gulf-adjacent markets"
+    },
+    {
+      "name": "1121 steam",
+      "type": "Aromatic long-grain basmati, steamed",
+      "grain": "Very long, cooks longer than Super Basmati",
+      "aroma": "Strong",
+      "broken_grade": "25% broken grade is common; check moisture <=14%",
+      "uses": "Biryani, catering, restaurant rice",
+      "why_buyers_ask": "Longer cooked grain for biryani presentation; steam processing is requested explicitly"
+    },
+    {
+      "name": "KSK-133",
+      "type": "Long-grain basmati-type variety",
+      "grain": "Long",
+      "aroma": "Mild",
+      "broken_grade": "Sold by grade; 25% broken is a standard option",
+      "uses": "Everyday rice, bulk catering",
+      "why_buyers_ask": "Usually a price-driven basmati-type alternative"
+    },
+    {
+      "name": "IRRI-6",
+      "type": "Long-grain non-basmati (indica)",
+      "grain": "Long, less aromatic",
+      "aroma": "Neutral",
+      "broken_grade": "25% broken is common; Chinese buyers often ask for broken rice fractions",
+      "uses": "Noodles, snacks, parboiled rice, bulk food service",
+      "why_buyers_ask": "Chinese buyers use it for noodles and snacks; price-sensitive volume orders"
+    },
+    {
+      "name": "parboiled",
+      "type": "Processed rice (steam-pressure soaked, steamed, dried)",
+      "grain": "Firmer cooked grain",
+      "aroma": "Mild, nutty",
+      "broken_grade": "Grade and broken % stated per lot",
+      "uses": "Everyday meals, food service, some export markets",
+      "why_buyers_ask": "Holds up in bulk cooking; requested as a process, not a variety"
+    }
+  ],
+  "chinese_comparison": [
+    {
+      "name": "japonica",
+      "type": "Short/medium-grain East Asian rice",
+      "grain": "Short, sticky when cooked",
+      "aroma": "Mild",
+      "uses": "Steamed rice, congee, sushi-style uses",
+      "contrast": "Starchier and shorter than Pakistani indica; not a substitute in biryani"
+    },
+    {
+      "name": "indica",
+      "type": "Long-grain rice grown in southern China and South/Southeast Asia",
+      "grain": "Long, separate when cooked",
+      "aroma": "Neutral to mild",
+      "uses": "Noodles, fried rice, snacks",
+      "contrast": "IRRI-6 sits in this family; Chinese import orders for noodles usually target it"
+    }
+  ]
+}
