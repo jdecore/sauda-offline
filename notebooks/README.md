@@ -8,6 +8,11 @@
 Both are generated from `scripts/build_notebooks.py` (edit there, then
 `python scripts/build_notebooks.py`).
 
+Qwen3.5 requires **transformers v5**: the install cell pins `transformers==5.2.0`
+(with `trl==0.22.2`). Unsloth refuses to load Qwen3.5 on transformers 4.x. If Colab
+asks to restart after the install, restart and continue; a T4, L4 or better GPU all
+work.
+
 ## Runbook C (Colab)
 
 1. <https://colab.research.google.com> -> File -> Upload notebook -> `train_sauda.ipynb`

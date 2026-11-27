@@ -30,3 +30,8 @@
   measured outputs). See `BLOCKERS.md`; never fill these with drafts.
 - 2026-11-26 — App's `data/varieties.json` is a bundle-local copy of `../data/varieties.json`
   because the NSH bundler only resolves files inside `app/`.
+- 2026-11-27 — Colab error: Unsloth refused Qwen3.5 on `transformers==4.57.6`; Qwen3.5
+  needs v5 (`>=5.2.0`). Install order updated to Unsloth's Qwen3.5 recipe:
+  unsloth/zoo (`--no-deps`) → `transformers==5.2.0` → `trl==0.22.2` (`--no-deps`) →
+  kernels → torchao. `huggingface_hub>=1.3.0` because transformers 5.2.0 requires it;
+  `datasets==4.3.0` accepts hub `<2`. L4 GPU works, not only T4.

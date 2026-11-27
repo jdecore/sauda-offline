@@ -147,7 +147,8 @@ Self-contained Colab notebook for the **Qwen Local Hackathon 2026**.
 It fine-tunes `Qwen3.5-0.8B` with LoRA (r=16) on the synthetic Sauda dataset and exports a
 **Q4_K_M GGUF** for llama.cpp on a laptop and on Android/Termux.
 
-**Before running:** `Runtime > Change runtime type > T4 GPU` (free tier), then `Runtime > Run all`.
+**Before running:** `Runtime > Change runtime type > T4 GPU` (a free T4 works; an
+L4/A100 is fine too), then `Runtime > Run all`.
 You will be asked to upload three files from the repo's `data/` folder:
 `train.jsonl`, `valid.jsonl`, `eval.jsonl`.
 
@@ -163,14 +164,21 @@ Outputs, in `/content/finetune-runs/sauda-*`:
     code("!nvidia-smi"),
     md("""## 2. Install Unsloth
 
-Same install sequence as the organizer's Colab notebook, checked 21 November 2026.
-If Colab asks to restart the runtime, restart it and continue from the next cell."""),
-    code("""%pip install sentencepiece protobuf "datasets==4.3.0" "huggingface_hub>=0.34.0" hf_transfer pyyaml
-%pip install --no-deps unsloth_zoo bitsandbytes accelerate peft trl triton unsloth
+Qwen3.5 needs **transformers v5** (Unsloth refuses to load it on 4.x). This cell
+installs `transformers==5.2.0` last, after Unsloth, and keeps `trl==0.22.2`.
+If Colab asks to restart the runtime, **restart it**, then continue from the next
+cell. Re-running this cell after the restart is safe (same pins); it just repeats
+the install.
+
+Takes ~3–5 minutes. If the install prints a dependency-conflict warning about
+`vllm`, ignore it: this notebook does not use vLLM."""),
+    code("""%pip install sentencepiece protobuf "datasets==4.3.0" "huggingface_hub>=1.3.0" hf_transfer pyyaml
+%pip install --no-deps unsloth_zoo bitsandbytes accelerate peft triton unsloth
+%pip install "transformers==5.2.0"
+%pip install --no-deps trl==0.22.2
 !unsloth install-kernels
 %pip install --no-deps --upgrade "torchao>=0.16.0"
-%pip install transformers==4.57.6
-%pip install --no-deps trl==0.22.2"""),
+"""),
     md("## 3. Settings (Sauda defaults)"),
     code(r'''from pathlib import Path
 from datetime import datetime, timezone
@@ -222,7 +230,7 @@ for split in ["train", "valid", "eval"]:
     code(r'''from unsloth import FastLanguageModel, is_bfloat16_supported
 import torch
 
-assert torch.cuda.is_available(), "Select a T4 GPU runtime and restart."
+assert torch.cuda.is_available(), "Select a GPU runtime (T4, L4 or better) and restart."
 print("GPU:", torch.cuda.get_device_name(0))
 print("VRAM (GiB):", round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2))
 
@@ -545,12 +553,13 @@ If no adapter is uploaded the notebook still runs and reports the **base only** 
 invents fine-tuned numbers."""),
     md("## 1. GPU + install"),
     code("!nvidia-smi"),
-    code("""%pip install sentencepiece protobuf "datasets==4.3.0" "huggingface_hub>=0.34.0" hf_transfer pyyaml
-%pip install --no-deps unsloth_zoo bitsandbytes accelerate peft trl triton unsloth
+    code("""%pip install sentencepiece protobuf "datasets==4.3.0" "huggingface_hub>=1.3.0" hf_transfer pyyaml
+%pip install --no-deps unsloth_zoo bitsandbytes accelerate peft triton unsloth
+%pip install "transformers==5.2.0"
+%pip install --no-deps trl==0.22.2
 !unsloth install-kernels
 %pip install --no-deps --upgrade "torchao>=0.16.0"
-%pip install transformers==4.57.6
-%pip install --no-deps trl==0.22.2"""),
+"""),
     md("## 2. Upload eval.jsonl and the adapter zip"),
     code(r'''from google.colab import files
 import pathlib, zipfile
