@@ -9,8 +9,8 @@
 ## Decisions (agent log)
 
 - 2026-11-26 — `SPEC.md.txt` is the canonical spec. Appendices A–E absent; Appendix A/B
-  derived from the organizer's `showcase/_template/`, C is `docs/linkedin-draft.md`,
-  D is this file, E is the prompt in `SUBMIT.md`.
+  derived from the organizer's `showcase/_template/`, C is the LinkedIn draft in `SUBMIT.md`,
+  D is this file, E is the agent prompt in `SUBMIT.md`.
 - Dataset: 900 train / 40 valid / 60 eval, exact 40·20·20·20 language mix, 100% synthetic,
   generator in `scripts/gen_dataset.py` (seed 3407), validator `scripts/validate_data.py`.
 - `buyer_country` mapping: roman-urdu/urdu → PK, zh → CN, es → ES (3/4) or MX (1/4).
@@ -20,3 +20,13 @@
   web target is the demo surface because it opens in a phone browser next to Termux.
 - No paid APIs, no ASR/TTS, no RTL in v1, UI chrome in English.
 - `nsh.dev` docs are fetched at build time (`notebooks`/README note the exact pages), not guessed.
+- 2026-11-26 — NSH 0.5 has no `Each`/`For` primitive; lists are plain `.map()` arrays in
+  JSX. `Scroll` uses `contentClass` (not a child wrapper). Tests use `nsh/test`
+  (`open`, `press`, `type`, `waitFor`, network stubs), not React Testing Library.
+- 2026-11-26 — llama.cpp CORS: recent builds default `--cors-origins *`; scripts pass it
+  explicitly plus `--jinja` so `enable_thinking=false` is honored by the Qwen template.
+- 2026-11-26 — Showcase entry is honest-but-incomplete: validator passes with sample URLs
+  and sample before/after, and fails only on the three real artifacts (HF link, demo post,
+  measured outputs). See `BLOCKERS.md`; never fill these with drafts.
+- 2026-11-26 — App's `data/varieties.json` is a bundle-local copy of `../data/varieties.json`
+  because the NSH bundler only resolves files inside `app/`.
