@@ -1,0 +1,362 @@
+[
+  {
+    "prompt": "老板你好，我要六号长粒，一百吨，陈米1到2年，信用证，收到请回复",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": 100, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"老板你好，我要六号长粒，一百吨，陈米1到2年，信用证，收到请回复\"}",
+    "base_output": "{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"Sauda\",\n  \"product\": \"六号长粒\",\n  \"quantity\": \"100 吨\",\n  \"origin\": \"陈米\",\n  \"storage\": \"1 到 2 年\",\n  \"term\": \"信用证\",\n  \"status\": \"pending\",\n  \"contact\": \"老板\"\n}",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": 100, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"老板你好，我要六号长粒，一百吨，陈米1到2年，信用证，收到请回复\"}"
+  },
+  {
+    "prompt": "assalam o alaikum need hai parboil 10000 kg EXW 10 january tak chahiye TT jaldi batana plz jaldi",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-01-10\", \"payment\": \"TT\", \"original_message\": \"assalam o alaikum need hai parboil 10000 kg EXW 10 january tak chahiye TT jaldi batana plz jaldi\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"order\": \"Rice-Trade\",\n    \"location\": \"Ex-Warehouse\",\n    \"quantity\": \"10000 kg\",\n    \"currency\": \"USD\",\n    \"term\": \"TT\",\n    \"term_type\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-Only\",\n    \"term_description\": \"Time-",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-01-10\", \"payment\": \"TT\", \"original_message\": \"assalam o alaikum need hai parboil 10000 kg EXW 10 january tak chahiye TT jaldi batana plz jaldi\"}"
+  },
+  {
+    "prompt": "你好，订购parboiled，20吨，CIF，上海港，电汇，老客户了",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 20, \"unit\": \"MT\", \"destination_port\": \"Shanghai\", \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"你好，订购parboiled，20吨，CIF，上海港，电汇，老客户了\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"product\": \"parboiled rice\",\n  \"quantity\": \"20 tons\",\n  \"shipping_port\": \"Shanghai Port\",\n  \"currency\": \"CIF\",\n  \"payment_method\": \"T/T\",\n  \"client_status\": \"old client\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 20, \"unit\": \"MT\", \"destination_port\": \"Shanghai\", \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"你好，订购parboiled，20吨，CIF，上海港，电汇，老客户了\"}"
+  },
+  {
+    "prompt": "quiero 1121 steam 200 tonelada 25% de grano partido CIF puerto de Valencia TT confirmo hoy.",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"25% broken\", \"quantity\": 200, \"unit\": \"MT\", \"destination_port\": \"Valencia\", \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"quiero 1121 steam 200 tonelada 25% de grano partido CIF puerto de Valencia TT confirmo hoy.\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"1121\",\n  \"product\": \"steam\",\n  \"weight\": \"200\",\n  \"unit\": \"tonelada\",\n  \"percentage\": \"25\",\n  \"location\": \"puerto de Valencia\",\n  \"status\": \"confirmed\",\n  \"date\": \"hoy\",\n  \"type\": \"partido\",\n  \"currency\": \"CIF\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"25% broken\", \"quantity\": 200, \"unit\": \"MT\", \"destination_port\": \"Valencia\", \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"quiero 1121 steam 200 tonelada 25% de grano partido CIF puerto de Valencia TT confirmo hoy.\"}"
+  },
+  {
+    "prompt": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 2, \"unit\": \"container\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"FOB\", \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"qasim port\",\n    \"date\": \"31 december\",\n    \"condition\": \"market tight\",\n    \"quantity\": \"2 containers\",\n    \"product\": \"super basmati\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 2, \"unit\": \"container\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"FOB\", \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..\"}"
+  },
+  {
+    "prompt": "سلام بھائی آرڈر ہے ارئی 6 20 میٹرک ٹن 1 سے 2 سال پرانا کراچی 1 مارچ تک جلدی بتائیں",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": 20, \"unit\": \"MT\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-03-01\", \"payment\": null, \"original_message\": \"سلام بھائی آرڈر ہے ارئی 6 20 میٹرک ٹن 1 سے 2 سال پرانا کراچی 1 مارچ تک جلدی بتائیں\"}",
+    "base_output": "{\n  \"order_id\": \"ORD_2024_001\",\n  \"order_type\": \"rice_trade\",\n  \"location\": \"Karaichi\",\n  \"delivery_date\": \"2024-03-01\",\n  \"delivery_quantity\": \"20\",\n  \"delivery_unit\": \"ton\",\n  \"delivery_length\": \"2\",\n  \"delivery_type\": \"full\",\n  \"delivery_status\": \"pending\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": 20, \"unit\": \"MT\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-03-01\", \"payment\": null, \"original_message\": \"سلام بھائی آرڈر ہے ارئی 6 20 میٹرک ٹن 1 سے 2 سال پرانا کراچی 1 مارچ تک جلدی بتائیں\"}"
+  },
+  {
+    "prompt": "السلام علیکم درکار ہے 200 میٹرک ٹن 1 سے 2 سال پرانا EXW 20 دسمبر تک بھیجنا ہے سیمپل بھیج دیں",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": null, \"grade\": \"aged 1-2y\", \"quantity\": 200, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2026-12-20\", \"payment\": null, \"original_message\": \"السلام علیکم درکار ہے 200 میٹرک ٹن 1 سے 2 سال پرانا EXW 20 دسمبر تک بھیجنا ہے سیمپل بھیج دیں\"}",
+    "base_output": "{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer_name\": \"Sauda\",\n  \"order_type\": \"rice_trade\",\n  \"quantity\": \"200\",\n  \"unit\": \"مٹرک ٹن\",\n  \"duration\": \"2 سال\",\n  \"location\": \"EXW\",\n  \"delivery_date\": \"20 دسمبر\",\n  \"status\": \"pending\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": null, \"grade\": \"aged 1-2y\", \"quantity\": 200, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2026-12-20\", \"payment\": null, \"original_message\": \"السلام علیکم درکار ہے 200 میٹرک ٹن 1 سے 2 سال پرانا EXW 20 دسمبر تک بھیجنا ہے سیمپل بھیج دیں\"}"
+  },
+  {
+    "prompt": "صبح بخیر ضرورت ہے سپر باسمتی 25000 ٹن 1 سے 2 سال پرانا 10 فروری تک بھیج دیں سیمپل بھیج دیں",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": \"aged 1-2y\", \"quantity\": 25000, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2027-02-10\", \"payment\": null, \"original_message\": \"صبح بخیر ضرورت ہے سپر باسمتی 25000 ٹن 1 سے 2 سال پرانا 10 فروری تک بھیج دیں سیمپل بھیج دیں\"}",
+    "base_output": "{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer_name\": \"Sauda\",\n  \"order_type\": \"rice_trade\",\n  \"total_amount\": 25000,\n  \"unit\": \"ton\",\n  \"duration_months\": 2,\n  \"start_date\": \"2024-05-10\",\n  \"status\": \"pending\",\n  \"message\": \"سپر باسمتی 25000 ٹن 1 سے 2 سال پرانا 10 فروری تک بھیج دیں سیمپل بھیج دیں\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": \"aged 1-2y\", \"quantity\": 25000, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2027-02-10\", \"payment\": null, \"original_message\": \"صبح بخیر ضرورت ہے سپر باسمتی 25000 ٹن 1 سے 2 سال پرانا 10 فروری تک بھیج دیں سیمپل بھیج دیں\"}"
+  },
+  {
+    "prompt": "salam order hai KSK 133 5 containers 1 se 2 saal purana FOB Port Qasim january end tak Easypaisa payment ready hai bhai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": \"aged 1-2y\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"FOB\", \"deadline\": \"2027-01-31\", \"payment\": \"Easypaisa\", \"original_message\": \"salam order hai KSK 133 5 containers 1 se 2 saal purana FOB Port Qasim january end tak Easypaisa payment ready hai bhai\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"133\",\n  \"container_count\": 1,\n  \"duration\": \"2 saal\",\n  \"location\": \"Port Qasim\",\n  \"payment_status\": \"Easypaisa ready\",\n  \"currency\": \"USD\",\n  \"term\": \"FOB Port Qasim\",\n  \"date\": \"January end\",\n  \"status\": \"pending\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": \"aged 1-2y\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"FOB\", \"deadline\": \"2027-01-31\", \"payment\": \"Easypaisa\", \"original_message\": \"salam order hai KSK 133 5 containers 1 se 2 saal purana FOB Port Qasim january end tak Easypaisa payment ready hai bhai\"}"
+  },
+  {
+    "prompt": "buenos días quiero parbolizado 5000 kilos LC urgente!!",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"buenos días quiero parbolizado 5000 kilos LC urgente!!\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"amount\": 5000,\n    \"unit\": \"kilos\",\n    \"type\": \"rice\",\n    \"status\": \"urgent\",\n    \"currency\": \"buenos dias\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"MX\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"buenos días quiero parbolizado 5000 kilos LC urgente!!\"}"
+  },
+  {
+    "prompt": "salam chahiye mujhe parboiled 50000 kilo FOB bhai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": null, \"original_message\": \"salam chahiye mujhe parboiled 50000 kilo FOB bhai\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"parboiled\",\n    \"quantity\": \"50000\",\n    \"currency\": \"kilo\",\n    \"origin\": \"FOB\",\n    \"destination\": \"bhai\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": null, \"original_message\": \"salam chahiye mujhe parboiled 50000 kilo FOB bhai\"}"
+  },
+  {
+    "prompt": "hi bhai order hai 1121 steam chawal 10000 kg aged 1-2 years qasim port bhai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"aged 1-2y\", \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": null, \"payment\": null, \"original_message\": \"hi bhai order hai 1121 steam chawal 10000 kg aged 1-2 years qasim port bhai\"}",
+    "base_output": "{\n  \"order_id\": \"1121\",\n  \"product\": \"steam chawal\",\n  \"quantity\": \"10000 kg\",\n  \"age\": \"1-2 years\",\n  \"port\": \"qasim port\",\n  \"status\": \"pending\"\n}",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"aged 1-2y\", \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": null, \"payment\": null, \"original_message\": \"hi bhai order hai 1121 steam chawal 10000 kg aged 1-2 years qasim port bhai\"}"
+  },
+  {
+    "prompt": "hi bhai order hai IRRI-6 500 mann karachi port mid january Easypaisa",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 500, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-01-15\", \"payment\": \"Easypaisa\", \"original_message\": \"hi bhai order hai IRRI-6 500 mann karachi port mid january Easypaisa\"}",
+    "base_output": "{\n  \"order_id\": \"IRRI-6\",\n  \"quantity\": 500,\n  \"location\": \"Karachi Port\",\n  \"port\": \"Mid January\",\n  \"type\": \"Easypaisa\",\n  \"currency\": \"USD\"\n}",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 500, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-01-15\", \"payment\": \"Easypaisa\", \"original_message\": \"hi bhai order hai IRRI-6 500 mann karachi port mid january Easypaisa\"}"
+  },
+  {
+    "prompt": "需要IRRI6，50000公斤，水分14%以下，CIF，上海港，3月1号前，TT，收到请回复，谢谢！",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": \"moisture <=14%\", \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": \"Shanghai\", \"incoterm\": \"CIF\", \"deadline\": \"2027-03-01\", \"payment\": \"TT\", \"original_message\": \"需要IRRI6，50000公斤，水分14%以下，CIF，上海港，3月1号前，TT，收到请回复，谢谢！\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"RICE-2024-001\",\n  \"rice_type\": \"IRRI6\",\n  \"weight\": \"50000\",\n  \"weight_unit\": \"公斤\",\n  \"moisture_content\": \"14%\",\n  \"moisture_unit\": \"%\",\n  \"location\": \"上海港\",\n  \"location_unit\": \"港\",\n  \"delivery_date\": \"3月1号前\",\n  \"delivery_date_unit\": \"天\",\n  \"currency\": \"TT\",\n  \"currency_unit\": \"元\",\n  \"currency_symbol\": \"元\",\n  \"status\": \"收到\",\n  \"status_unit\": \"请回复\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": \"moisture <=14%\", \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": \"Shanghai\", \"incoterm\": \"CIF\", \"deadline\": \"2027-03-01\", \"payment\": \"TT\", \"original_message\": \"需要IRRI6，50000公斤，水分14%以下，CIF，上海港，3月1号前，TT，收到请回复，谢谢！\"}"
+  },
+  {
+    "prompt": "صبح بخیر مجھے چاہیے سپر باسمتی 200 بوریاں کراچی 20 فروری سے پہلے بینک ٹرانسفر مارکیٹ ٹائٹ ہے",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 200, \"unit\": \"bori\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-02-20\", \"payment\": \"TT\", \"original_message\": \"صبح بخیر مجھے چاہیے سپر باسمتی 200 بوریاں کراچی 20 فروری سے پہلے بینک ٹرانسفر مارکیٹ ٹائٹ ہے\"}",
+    "base_output": "{\n  \"order_id\": null,\n  \"order_type\": null,\n  \"client_name\": null,\n  \"client_address\": null,\n  \"amount\": null,\n  \"currency\": null,\n  \"date\": null,\n  \"location\": null,\n  \"bank_transfer\": true,\n  \"bank_name\": \"سامتی\",\n  \"bank_address\": \"200 بوریاں\",\n  \"bank_city\": \"کراچی\",\n  \"bank_date\": \"فروری 2024\",\n  \"bank_type\": \"مارکیٹ ٹائٹ\",\n  \"bank_code\": null,\n  \"notes\": null\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 200, \"unit\": \"bori\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-02-20\", \"payment\": \"TT\", \"original_message\": \"صبح بخیر مجھے چاہیے سپر باسمتی 200 بوریاں کراچی 20 فروری سے پہلے بینک ٹرانسفر مارکیٹ ٹائٹ ہے\"}"
+  },
+  {
+    "prompt": "order hai IRRI6 50000 kilo FOB Karachi voice note sun liya? jaldi batana..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": null, \"original_message\": \"order hai IRRI6 50000 kilo FOB Karachi voice note sun liya? jaldi batana..\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"IRRI6\",\n  \"quantity\": \"50000\",\n  \"unit\": \"kilo\",\n  \"location\": \"Karachi\",\n  \"currency\": \"FOB\",\n  \"status\": \"voice_note\",\n  \"delivery_time\": \"jaldi\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": null, \"original_message\": \"order hai IRRI6 50000 kilo FOB Karachi voice note sun liya? jaldi batana..\"}"
+  },
+  {
+    "prompt": "mujhe chahiye irri 6 5 containers 25% broken 10 dec se pehle bheej dena theek hai 🙏",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"25% broken\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2026-12-10\", \"payment\": null, \"original_message\": \"mujhe chahiye irri 6 5 containers 25% broken 10 dec se pehle bheej dena theek hai 🙏\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"items\": [\n      {\n        \"name\": \"Irrigation\",\n        \"quantity\": 6,\n        \"unit\": \"containers\",\n        \"condition\": \"broken\",\n        \"amount\": 25\n      },\n      {\n        \"name\": \"Irrigation\",\n        \"quantity\": 10,\n        \"unit\": \"dec\",\n        \"condition\": \"broken\",\n        \"amount\": 10\n      }\n    ],\n    \"total\": 35,\n    \"status\": \"pending\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"25% broken\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2026-12-10\", \"payment\": null, \"original_message\": \"mujhe chahiye irri 6 5 containers 25% broken 10 dec se pehle bheej dena theek hai 🙏\"}"
+  },
+  {
+    "prompt": "您好，我要parboiled，25000吨，水分14%以下，EXW，3月1号前，TT，确认一下！",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"parboiled\", \"grade\": \"moisture <=14%\", \"quantity\": 25000, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-03-01\", \"payment\": \"TT\", \"original_message\": \"您好，我要parboiled，25000吨，水分14%以下，EXW，3月1号前，TT，确认一下！\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"客户\",\n  \"product\": \"parboiled rice\",\n  \"quantity\": \"25000 吨\",\n  \"moisture_content\": \"14% 以下\",\n  \"shipping_terms\": \"EXW\",\n  \"delivery_date\": \"3 月 1 号前\",\n  \"payment_terms\": \"TT\",\n  \"status\": \"pending\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"parboiled\", \"grade\": \"moisture <=14%\", \"quantity\": 25000, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-03-01\", \"payment\": \"TT\", \"original_message\": \"您好，我要parboiled，25000吨，水分14%以下，EXW，3月1号前，TT，确认一下！\"}"
+  },
+  {
+    "prompt": "早上好，采购50000公斤，25%碎米，EXW，12月底之前，先发样品，老客户了！",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": null, \"grade\": \"25% broken\", \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"早上好，采购50000公斤，25%碎米，EXW，12月底之前，先发样品，老客户了！\"}",
+    "base_output": "{\n  \"order_id\": null,\n  \"customer\": null,\n  \"order_date\": null,\n  \"order_type\": \"rice_trade\",\n  \"quantity\": 50000,\n  \"unit\": \"kg\",\n  \"description\": \"rice_trade\",\n  \"location\": \"EXW\",\n  \"delivery_date\": \"12月底之前\",\n  \"sample_available\": true,\n  \"client_status\": \"老客户\"\n}",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": null, \"grade\": \"25% broken\", \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"早上好，采购50000公斤，25%碎米，EXW，12月底之前，先发样品，老客户了！\"}"
+  },
+  {
+    "prompt": "order hai parboiled do sau mann Karachi letter of credit voice note sun liya? plz jaldi..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 200, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"order hai parboiled do sau mann Karachi letter of credit voice note sun liya? plz jaldi..\"}",
+    "base_output": "```json\n{\n  \"order\": \"parboiled do sau mann Karachi letter of credit voice note sun liya?\",\n  \"status\": \"pending\",\n  \"priority\": \"high\",\n  \"action\": \"voice note\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 200, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"order hai parboiled do sau mann Karachi letter of credit voice note sun liya? plz jaldi..\"}"
+  },
+  {
+    "prompt": "老板你好，需要水分不超过14%，FOB，1月底前，TT！",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": null, \"grade\": \"moisture <=14%\", \"quantity\": null, \"unit\": null, \"destination_port\": null, \"incoterm\": \"FOB\", \"deadline\": \"2027-01-31\", \"payment\": \"TT\", \"original_message\": \"老板你好，需要水分不超过14%，FOB，1月底前，TT！\"}",
+    "base_output": "{\n  \"order_id\": null,\n  \"customer\": null,\n  \"product\": null,\n  \"quantity\": null,\n  \"price\": null,\n  \"currency\": null,\n  \"terms\": {\n    \"delivery\": \"FOB\",\n    \"deadline\": \"1 月 1 日\",\n    \"term\": \"TT\"\n  },\n  \"notes\": \"需要水分不超过 14%\"\n}",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": null, \"grade\": \"moisture <=14%\", \"quantity\": null, \"unit\": null, \"destination_port\": null, \"incoterm\": \"FOB\", \"deadline\": \"2027-01-31\", \"payment\": \"TT\", \"original_message\": \"老板你好，需要水分不超过14%，FOB，1月底前，TT！\"}"
+  },
+  {
+    "prompt": "صبح بخیر آرڈر ہے پاربوائل 25000 کلوگرام CIF لیٹر آف کریڈٹ مارکیٹ ٹائٹ ہے",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"صبح بخیر آرڈر ہے پاربوائل 25000 کلوگرام CIF لیٹر آف کریڈٹ مارکیٹ ٹائٹ ہے\"}",
+    "base_output": "{\n  \"order_id\": \"ORD-2024-001\",\n  \"client_name\": \"پارپوائل\",\n  \"order_type\": \"rice_trade\",\n  \"location\": \"کریدٹ مارکیٹ ٹائٹ\",\n  \"quantity\": \"25000\",\n  \"unit\": \"کلوگرام\",\n  \"currency\": \"کریڈٹ\",\n  \"term\": \"CIF\",\n  \"status\": \"pending\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"صبح بخیر آرڈر ہے پاربوائل 25000 کلوگرام CIF لیٹر آف کریڈٹ مارکیٹ ٹائٹ ہے\"}"
+  },
+  {
+    "prompt": "nesesito 1121 steam 5000 kg humedad por debajo del 14% FOB Valencia transferencia bancaria dime algo 🙏",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"nesesito 1121 steam 5000 kg humedad por debajo del 14% FOB Valencia transferencia bancaria dime algo 🙏\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"1121\",\n  \"location\": \"steam\",\n  \"weight\": \"5000 kg\",\n  \"moisture_content\": \"14%\",\n  \"location\": \"FOB Valencia\",\n  \"payment_method\": \"transfer bancaria\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"nesesito 1121 steam 5000 kg humedad por debajo del 14% FOB Valencia transferencia bancaria dime algo 🙏\"}"
+  },
+  {
+    "prompt": "درکار ہے 1121 اسٹیم والا 100 بوریاں نمی 14 فیصد سے کم قاسم پورٹ 20 دسمبر تک بھیجنا ہے ایل سی کوالٹی اچھی ہونی چاہیے",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 100, \"unit\": \"bori\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": \"2026-12-20\", \"payment\": \"LC\", \"original_message\": \"درکار ہے 1121 اسٹیم والا 100 بوریاں نمی 14 فیصد سے کم قاسم پورٹ 20 دسمبر تک بھیجنا ہے ایل سی کوالٹی اچھی ہونی چاہیے\"}",
+    "base_output": "{\n  \"order_id\": \"1121\",\n  \"customer_name\": \"اسٹیم والا\",\n  \"quantity\": 100,\n  \"currency\": \"بوریاءا\",\n  \"discount_rate\": 14,\n  \"delivery_date\": \"20 دسمبر\",\n  \"quality\": \"اچھی\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 100, \"unit\": \"bori\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": \"2026-12-20\", \"payment\": \"LC\", \"original_message\": \"درکار ہے 1121 اسٹیم والا 100 بوریاں نمی 14 فیصد سے کم قاسم پورٹ 20 دسمبر تک بھیجنا ہے ایل سی کوالٹی اچھی ہونی چاہیے\"}"
+  },
+  {
+    "prompt": "السلام علیکم ضرورت ہے ارئی 6 1 سے 2 سال پرانا کراچی پورٹ ایزی پیسہ سیمپل بھیج دیں",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": null, \"unit\": null, \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": null, \"payment\": \"Easypaisa\", \"original_message\": \"السلام علیکم ضرورت ہے ارئی 6 1 سے 2 سال پرانا کراچی پورٹ ایزی پیسہ سیمپل بھیج دیں\"}",
+    "base_output": "{\n  \"order_id\": \"ORD_2024_001\",\n  \"customer_name\": \"Sauda\",\n  \"order_date\": \"2024-06-01\",\n  \"order_type\": \"rice_trade\",\n  \"location\": \"Karaachi Port\",\n  \"currency\": \"Rs.\",\n  \"amount\": \"1\",\n  \"currency_symbol\": \"Rs.\",\n  \"status\": \"pending\",\n  \"notes\": \"2 years old\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": null, \"unit\": null, \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": null, \"payment\": \"Easypaisa\", \"original_message\": \"السلام علیکم ضرورت ہے ارئی 6 1 سے 2 سال پرانا کراچی پورٹ ایزی پیسہ سیمپل بھیج دیں\"}"
+  },
+  {
+    "prompt": "requirement hai 1121 steam wala 25000 metric ton 25 percent broken cif karachi 10 dec se pehle jazz cash samajh gaye? bhai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"25% broken\", \"quantity\": 25000, \"unit\": \"MT\", \"destination_port\": \"Karachi\", \"incoterm\": \"CIF\", \"deadline\": \"2026-12-10\", \"payment\": \"JazzCash\", \"original_message\": \"requirement hai 1121 steam wala 25000 metric ton 25 percent broken cif karachi 10 dec se pehle jazz cash samajh gaye? bhai\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"1121\",\n  \"steam\": \"steam\",\n  \"location\": \"karachi\",\n  \"shipment_type\": \"25000 metric ton\",\n  \"percent\": \"25\",\n  \"breakage\": \"broken\",\n  \"currency\": \"cif\",\n  \"date\": \"10 dec\",\n  \"customer\": \"jazz\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",\n  \"customer_type\": \"cash\",\n  \"customer_name\": \"jazz\",",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"25% broken\", \"quantity\": 25000, \"unit\": \"MT\", \"destination_port\": \"Karachi\", \"incoterm\": \"CIF\", \"deadline\": \"2026-12-10\", \"payment\": \"JazzCash\", \"original_message\": \"requirement hai 1121 steam wala 25000 metric ton 25 percent broken cif karachi 10 dec se pehle jazz cash samajh gaye? bhai\"}"
+  },
+  {
+    "prompt": "bhai salam need hai parboil sau mann karachi port 10 january tak chahiye JazzCash ek baat hai..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 100, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"JazzCash\", \"original_message\": \"bhai salam need hai parboil sau mann karachi port 10 january tak chahiye JazzCash ek baat hai..\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"parboil\",\n    \"destination\": \"mann\",\n    \"port\": \"karachi\",\n    \"date\": \"january\",\n    \"quantity\": \"10\",\n    \"currency\": \"january\",\n    \"notes\": \"JazzCash\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 100, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"JazzCash\", \"original_message\": \"bhai salam need hai parboil sau mann karachi port 10 january tak chahiye JazzCash ek baat hai..\"}"
+  },
+  {
+    "prompt": "salam mujhe chahiye IRRI-6 20 metric ton CIF Karachi 15 december deadline Easypaisa quality achi honi chahiye bhai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 20, \"unit\": \"MT\", \"destination_port\": \"Karachi\", \"incoterm\": \"CIF\", \"deadline\": \"2026-12-15\", \"payment\": \"Easypaisa\", \"original_message\": \"salam mujhe chahiye IRRI-6 20 metric ton CIF Karachi 15 december deadline Easypaisa quality achi honi chahiye bhai\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"Karachi\",\n    \"shipment\": \"IRRI-6\",\n    \"weight\": \"20\",\n    \"unit\": \"metric\",\n    \"currency\": \"USD\",\n    \"destination\": \"CIF\",\n    \"date\": \"15 December\",\n    \"deadline\": \"Easypaisa\",\n    \"quality\": \"achi honi chahiye\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 20, \"unit\": \"MT\", \"destination_port\": \"Karachi\", \"incoterm\": \"CIF\", \"deadline\": \"2026-12-15\", \"payment\": \"Easypaisa\", \"original_message\": \"salam mujhe chahiye IRRI-6 20 metric ton CIF Karachi 15 december deadline Easypaisa quality achi honi chahiye bhai\"}"
+  },
+  {
+    "prompt": "hola me hace falta basmati súper 5000 kg EXW el 15 de marzo carta de crédito ¿precio?",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-03-15\", \"payment\": \"LC\", \"original_message\": \"hola me hace falta basmati súper 5000 kg EXW el 15 de marzo carta de crédito ¿precio?\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"súper 5000 kg\",\n    \"term\": \"EXW\",\n    \"date\": \"15 de marzo\",\n    \"credit\": \"carta de crédito\",\n    \"currency\": \"carta de crédito\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-03-15\", \"payment\": \"LC\", \"original_message\": \"hola me hace falta basmati súper 5000 kg EXW el 15 de marzo carta de crédito ¿precio?\"}"
+  },
+  {
+    "prompt": "bhai salam chahye mujhe super basmati 5000 kilo EXW JazzCash payment ready hai 🙏",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": \"JazzCash\", \"original_message\": \"bhai salam chahye mujhe super basmati 5000 kilo EXW JazzCash payment ready hai 🙏\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"customer\": \"bhai\",\n    \"product\": \"super basmati\",\n    \"quantity\": \"5000 kilo\",\n    \"currency\": \"EXW\",\n    \"payment_method\": \"JazzCash\",\n    \"status\": \"ready\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": \"JazzCash\", \"original_message\": \"bhai salam chahye mujhe super basmati 5000 kilo EXW JazzCash payment ready hai 🙏\"}"
+  },
+  {
+    "prompt": "necesitamos basmati 1121 steam 50 toneladas humedad por debajo del 14% CIF para el 20 de febrero transferencia bancaria dime algo somos clientes de siempre!!",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"MX\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 50, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": \"2027-02-20\", \"payment\": \"TT\", \"original_message\": \"necesitamos basmati 1121 steam 50 toneladas humedad por debajo del 14% CIF para el 20 de febrero transferencia bancaria dime algo somos clientes de siempre!!\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"product\": \"Basmati 1121 Steam\",\n    \"weight\": \"50 Toneladas\",\n    \"condition\": \"Humedad por debajo del 14%\",\n    \"location\": \"CIF\",\n    \"date\": \"20 de febrero\",\n    \"transfer\": \"Bancaria\",\n    \"client_status\": \"Clientes de siempre\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"MX\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 50, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": \"2027-02-20\", \"payment\": \"TT\", \"original_message\": \"necesitamos basmati 1121 steam 50 toneladas humedad por debajo del 14% CIF para el 20 de febrero transferencia bancaria dime algo somos clientes de siempre!!\"}"
+  },
+  {
+    "prompt": "你好，我要IRRI-6，100吨，1月10号前，电汇，谢谢，收到请回复。",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 100, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"TT\", \"original_message\": \"你好，我要IRRI-6，100吨，1月10号前，电汇，谢谢，收到请回复。\"}",
+    "base_output": "{\n  \"order_id\": \"IRRI-6\",\n  \"quantity\": 100,\n  \"unit\": \"吨\",\n  \"date\": \"1月10日\",\n  \"currency\": \"电汇\",\n  \"status\": \"pending\"\n}",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 100, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"TT\", \"original_message\": \"你好，我要IRRI-6，100吨，1月10号前，电汇，谢谢，收到请回复。\"}"
+  },
+  {
+    "prompt": "السلام علیکم مجھے چاہیے پاربوائل 100 من کراچی 10 جنوری تک چاہیے ایزی پیسہ واٹس ایپ پر جواب دیں",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 100, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"Easypaisa\", \"original_message\": \"السلام علیکم مجھے چاہیے پاربوائل 100 من کراچی 10 جنوری تک چاہیے ایزی پیسہ واٹس ایپ پر جواب دیں\"}",
+    "base_output": "{\n  \"order\": {\n    \"customer\": \"پارپوائل\",\n    \"location\": \"کراچی\",\n    \"date\": \"10 جنوری\",\n    \"currency\": \"پیسہ\",\n    \"platform\": \"واتس ایپ\"\n  }\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 100, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"Easypaisa\", \"original_message\": \"السلام علیکم مجھے چاہیے پاربوائل 100 من کراچی 10 جنوری تک چاہیے ایزی پیسہ واٹس ایپ پر جواب دیں\"}"
+  },
+  {
+    "prompt": "صبح بخیر مجھے چاہیے 1121 اسٹیم 25 میٹرک ٹن 1 سے 2 سال پرانا FOB پورٹ قاسم بینک ٹرانسفر بھیج دیں",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"aged 1-2y\", \"quantity\": 25, \"unit\": \"MT\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"صبح بخیر مجھے چاہیے 1121 اسٹیم 25 میٹرک ٹن 1 سے 2 سال پرانا FOB پورٹ قاسم بینک ٹرانسفر بھیج دیں\"}",
+    "base_output": "{\n  \"order_id\": \"1121\",\n  \"quantity\": \"1121\",\n  \"unit\": \"اسٹیم\",\n  \"length\": \"25 میٹرک\",\n  \"term\": \"ٹن\",\n  \"location\": \"پورٹ قاسم بینک ٹرانسفر\",\n  \"type\": \"بھیج دیں\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"aged 1-2y\", \"quantity\": 25, \"unit\": \"MT\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"FOB\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"صبح بخیر مجھے چاہیے 1121 اسٹیم 25 میٹرک ٹن 1 سے 2 سال پرانا FOB پورٹ قاسم بینک ٹرانسفر بھیج دیں\"}"
+  },
+  {
+    "prompt": "requirement hai 1121 steam chawal sau maund moisture 14% se neeche Karachi 5 december tak JazzCash whatsapp pe reply karna..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 100, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-05\", \"payment\": \"JazzCash\", \"original_message\": \"requirement hai 1121 steam chawal sau maund moisture 14% se neeche Karachi 5 december tak JazzCash whatsapp pe reply karna..\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-1121\",\n  \"customer_name\": \"Sauda\",\n  \"location\": \"Karachi\",\n  \"date\": \"5 December\",\n  \"product\": \"steam chawal\",\n  \"moisture_content\": \"14%\",\n  \"currency\": \"JazzCash\",\n  \"message\": \"WhatsApp pe reply karna\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 100, \"unit\": \"maund\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-05\", \"payment\": \"JazzCash\", \"original_message\": \"requirement hai 1121 steam chawal sau maund moisture 14% se neeche Karachi 5 december tak JazzCash whatsapp pe reply karna..\"}"
+  },
+  {
+    "prompt": "buenas tardes me hace falta parbolizado 10000 kg LC el mercado está tenso somos clientes de siempre 🙏",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"buenas tardes me hace falta parbolizado 10000 kg LC el mercado está tenso somos clientes de siempre 🙏\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"order_type\": \"rice_trade\",\n  \"order_date\": \"2024-01-15\",\n  \"order_value\": 10000000,\n  \"currency\": \"USD\",\n  \"quantity\": 10000,\n  \"unit\": \"kg\",\n  \"status\": \"pending\",\n  \"market_condition\": \"tense\",\n  \"client_reference\": \"CLIENT-001\",\n  \"client_name\": \"Sauda\",\n  \"client_email\": \"sauda@example.com\",\n  \"client_phone\": \"+1234567890\",\n  \"notes\": \"Parbolizado: 10000 kg LC. Mercado tenso. Clientes de siempre.\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"buenas tardes me hace falta parbolizado 10000 kg LC el mercado está tenso somos clientes de siempre 🙏\"}"
+  },
+  {
+    "prompt": "need hai parboil 25000 kg Karachi 20 dec tak bhejna hai JazzCash sample bhej dena 🙏",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-20\", \"payment\": \"JazzCash\", \"original_message\": \"need hai parboil 25000 kg Karachi 20 dec tak bhejna hai JazzCash sample bhej dena 🙏\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"location\": \"Karachi\",\n    \"date\": \"20 Dec\",\n    \"amount\": 25000,\n    \"currency\": \"USD\",\n    \"type\": \"rice-trade\",\n    \"action\": \"parboil\",\n    \"notes\": \"JazzCash sample bhej dena\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-20\", \"payment\": \"JazzCash\", \"original_message\": \"need hai parboil 25000 kg Karachi 20 dec tak bhejna hai JazzCash sample bhej dena 🙏\"}"
+  },
+  {
+    "prompt": "aoa bhai mujhe chahiye irri 6 5000 kilo 1 se 2 saal purana port qasim bheej dena",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": null, \"payment\": null, \"original_message\": \"aoa bhai mujhe chahiye irri 6 5000 kilo 1 se 2 saal purana port qasim bheej dena\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD_2024_001\",\n  \"customer\": \"Bhai\",\n  \"product\": \"Irrigation\",\n  \"quantity\": \"6500\",\n  \"unit\": \"kilo\",\n  \"duration\": \"2 saal\",\n  \"location\": \"Port Qasim Bheej\",\n  \"type\": \"Purana Port\",\n  \"status\": \"Pending\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": \"aged 1-2y\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": null, \"payment\": null, \"original_message\": \"aoa bhai mujhe chahiye irri 6 5000 kilo 1 se 2 saal purana port qasim bheej dena\"}"
+  },
+  {
+    "prompt": "assalam o alaikum chahye mujhe super basmati 10000 kilo fob karachi port 20 dec tak bheejna hai confirm karo rate kya hai..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": \"FOB\", \"deadline\": \"2026-12-20\", \"payment\": null, \"original_message\": \"assalam o alaikum chahye mujhe super basmati 10000 kilo fob karachi port 20 dec tak bheejna hai confirm karo rate kya hai..\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"chahye\",\n    \"destination\": \"port\",\n    \"date\": \"20 dec\",\n    \"quantity\": \"10000\",\n    \"currency\": \"fob\",\n    \"location\": \"karachi\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": \"FOB\", \"deadline\": \"2026-12-20\", \"payment\": null, \"original_message\": \"assalam o alaikum chahye mujhe super basmati 10000 kilo fob karachi port 20 dec tak bheejna hai confirm karo rate kya hai..\"}"
+  },
+  {
+    "prompt": "hola quiero parboiled 5000 toneladas EXW TT la calidad tiene que ser buena 🙏",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 5000, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"hola quiero parboiled 5000 toneladas EXW TT la calidad tiene que ser buena 🙏\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"quantity\": 5000,\n    \"unit\": \"toneladas\",\n    \"location\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"quality\": \"buena\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EXW\",\n    \"location_code\": \"TT\",\n    \"location_code\": \"EX",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"MX\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 5000, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": \"TT\", \"original_message\": \"hola quiero parboiled 5000 toneladas EXW TT la calidad tiene que ser buena 🙏\"}"
+  },
+  {
+    "prompt": "buenas tardes me hace falta parbolizado 5000 kg Valencia LC gracias.",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"buenas tardes me hace falta parbolizado 5000 kg Valencia LC gracias.\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"Valencia LC\",\n  \"product\": \"Rice\",\n  \"quantity\": \"5000 kg\",\n  \"location\": \"Valencia\",\n  \"status\": \"pending\",\n  \"currency\": \"EUR\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": null, \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": null, \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"buenas tardes me hace falta parbolizado 5000 kg Valencia LC gracias.\"}"
+  },
+  {
+    "prompt": "mujhe chahiye super basmati chawal 500 boriyan 1 se 2 saal purana CIF qasim port mid january Easypaisa jaldi batana market tight hai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": \"aged 1-2y\", \"quantity\": 500, \"unit\": \"bori\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"CIF\", \"deadline\": \"2027-01-15\", \"payment\": \"Easypaisa\", \"original_message\": \"mujhe chahiye super basmati chawal 500 boriyan 1 se 2 saal purana CIF qasim port mid january Easypaisa jaldi batana market tight hai\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"order_type\": \"rice_trade\",\n  \"location\": \"qasim port\",\n  \"port_name\": \"mid january\",\n  \"shipment_date\": \"2024-01-15\",\n  \"shipment_type\": \"easypaisa\",\n  \"price\": 1.5,\n  \"quantity\": 500,\n  \"unit\": \"boriyan\",\n  \"age_months\": 18,\n  \"age_years\": 2,\n  \"cargo_class\": \"premium\",\n  \"cargo_class_description\": \"super basmati chawal\",\n  \"cargo_class_weight\": 1.0,\n  \"cargo_class_weight_unit\": \"kg\",\n  \"cargo_class_weight_unit_description\": \"boriyan\",\n  \"cargo_class_weight_unit_description\": \"kg\",\n  \"cargo_class_weight_unit_description\": \"boriyan\",\n  \"cargo_class_weight_unit_description\": \"kg\",\n  \"cargo_class_weight_unit_description\": \"boriyan\",\n  \"cargo_class_weight_unit_description\": \"",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": \"aged 1-2y\", \"quantity\": 500, \"unit\": \"bori\", \"destination_port\": \"Port Qasim\", \"incoterm\": \"CIF\", \"deadline\": \"2027-01-15\", \"payment\": \"Easypaisa\", \"original_message\": \"mujhe chahiye super basmati chawal 500 boriyan 1 se 2 saal purana CIF qasim port mid january Easypaisa jaldi batana market tight hai\"}"
+  },
+  {
+    "prompt": "订购IRRI6，200吨，EXW，信用证，这批比较急。",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 200, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"订购IRRI6，200吨，EXW，信用证，这批比较急。\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"product_name\": \"IRRI6\",\n  \"quantity\": 200,\n  \"unit\": \"吨\",\n  \"location\": \"EXW\",\n  \"term\": \"信用证\",\n  \"urgency\": \"急\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 200, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": \"LC\", \"original_message\": \"订购IRRI6，200吨，EXW，信用证，这批比较急。\"}"
+  },
+  {
+    "prompt": "bhai salam chahye mujhe parboil 25000 kg aged 1-2 years Karachi 15 march deadline LC market tight hai jaldi batana..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": \"aged 1-2y\", \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-03-15\", \"payment\": \"LC\", \"original_message\": \"bhai salam chahye mujhe parboil 25000 kg aged 1-2 years Karachi 15 march deadline LC market tight hai jaldi batana..\"}",
+    "base_output": "```json\n{\n  \"order_type\": \"rice-trade\",\n  \"order_date\": \"2024-03-15\",\n  \"location\": \"Karachi\",\n  \"shipment_date\": \"2024-03-15\",\n  \"shipment_type\": \"LC\",\n  \"delivery_deadline\": \"2024-03-15\",\n  \"quantity\": 25000,\n  \"age_months\": 1,\n  \"age_years\": 2,\n  \"market_status\": \"tight\",\n  \"currency\": \"PKR\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": \"aged 1-2y\", \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2027-03-15\", \"payment\": \"LC\", \"original_message\": \"bhai salam chahye mujhe parboil 25000 kg aged 1-2 years Karachi 15 march deadline LC market tight hai jaldi batana..\"}"
+  },
+  {
+    "prompt": "bhai salam need hai parboiled do container 25% broken karachi port 15 december deadline jazz cash voice note sun liya?..",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": \"25% broken\", \"quantity\": 2, \"unit\": \"container\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-15\", \"payment\": \"JazzCash\", \"original_message\": \"bhai salam need hai parboiled do container 25% broken karachi port 15 december deadline jazz cash voice note sun liya?..\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"location\": \"parboiled\",\n    \"container\": \"25%\",\n    \"port\": \"Karachi Port\",\n    \"deadline\": \"15 December\",\n    \"voice_note\": \"Jazz Cash\",\n    \"status\": \"pending\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"parboiled\", \"grade\": \"25% broken\", \"quantity\": 2, \"unit\": \"container\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-15\", \"payment\": \"JazzCash\", \"original_message\": \"bhai salam need hai parboiled do container 25% broken karachi port 15 december deadline jazz cash voice note sun liya?..\"}"
+  },
+  {
+    "prompt": "老板你好，需要蒸谷米，25000公斤，25%碎米，1月10号前，信用证，质量要好",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"parboiled\", \"grade\": \"25% broken\", \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"LC\", \"original_message\": \"老板你好，需要蒸谷米，25000公斤，25%碎米，1月10号前，信用证，质量要好\"}",
+    "base_output": "{\n  \"order_id\": \"rice_trade_2024_001\",\n  \"order_type\": \"rice_trade\",\n  \"buyer\": \"Sauda\",\n  \"seller\": \"Sauda\",\n  \"location\": \"China\",\n  \"delivery_date\": \"2024-01-10\",\n  \"delivery_terms\": \"信用证\",\n  \"quantity\": \"25000\",\n  \"weight_unit\": \"kg\",\n  \"weight_value\": \"625000\",\n  \"quality_requirement\": \"good\",\n  \"notes\": \"25% 碎米\"\n}",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"parboiled\", \"grade\": \"25% broken\", \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2027-01-10\", \"payment\": \"LC\", \"original_message\": \"老板你好，需要蒸谷米，25000公斤，25%碎米，1月10号前，信用证，质量要好\"}"
+  },
+  {
+    "prompt": "aoa bhai need hai KSK 133 25% broken 31 december tak sample bhej dena",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": \"25% broken\", \"quantity\": null, \"unit\": null, \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"aoa bhai need hai KSK 133 25% broken 31 december tak sample bhej dena\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"133-25\",\n  \"order_type\": \"rice-trade\",\n  \"status\": \"broken\",\n  \"date\": \"31 december\",\n  \"amount\": \"100000000\",\n  \"currency\": \"INR\",\n  \"location\": \"KSK\",\n  \"description\": \"Sample order\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": \"25% broken\", \"quantity\": null, \"unit\": null, \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"aoa bhai need hai KSK 133 25% broken 31 december tak sample bhej dena\"}"
+  },
+  {
+    "prompt": "采购IRRI6，2柜，FOB，1月中旬，TT，谢谢。",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 2, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": \"FOB\", \"deadline\": \"2027-01-15\", \"payment\": \"TT\", \"original_message\": \"采购IRRI6，2柜，FOB，1月中旬，TT，谢谢。\"}",
+    "base_output": "{\n  \"order_id\": \"rice-trade-2024-001\",\n  \"order_type\": \"rice-trade\",\n  \"rice_type\": \"IRRI6\",\n  \"quantity\": 2,\n  \"unit\": \"柜\",\n  \"shipping_terms\": \"FOB\",\n  \"shipping_date\": \"1月中旬\",\n  \"payment_terms\": \"TT\",\n  \"customer_name\": \"采购员\",\n  \"customer_email\": \"customer@example.com\",\n  \"customer_phone\": \"010-1234-5678\",\n  \"notes\": \"谢谢\"\n}",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 2, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": \"FOB\", \"deadline\": \"2027-01-15\", \"payment\": \"TT\", \"original_message\": \"采购IRRI6，2柜，FOB，1月中旬，TT，谢谢。\"}"
+  },
+  {
+    "prompt": "buenas quiero basmati 1121 steam 5000 kg humedad máxima 14% CIF puerto de Valencia a mediados de enero mándame muestra 🙏",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": \"CIF\", \"deadline\": \"2027-01-15\", \"payment\": null, \"original_message\": \"buenas quiero basmati 1121 steam 5000 kg humedad máxima 14% CIF puerto de Valencia a mediados de enero mándame muestra 🙏\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"product\": \"buenas\",\n    \"type\": \"basmati\",\n    \"size\": \"1121\",\n    \"weight\": \"steam\",\n    \"moisture\": \"5000 kg\",\n    \"max_humidity\": \"14%\",\n    \"origin\": \"puerto de Valencia\",\n    \"delivery_date\": \"mediados de enero\",\n    \"delivery_method\": \"mandame muestra\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": \"CIF\", \"deadline\": \"2027-01-15\", \"payment\": null, \"original_message\": \"buenas quiero basmati 1121 steam 5000 kg humedad máxima 14% CIF puerto de Valencia a mediados de enero mándame muestra 🙏\"}"
+  },
+  {
+    "prompt": "你好，采购六号长粒，50吨，CIF，确认一下，这批比较急。",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 50, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": null, \"original_message\": \"你好，采购六号长粒，50吨，CIF，确认一下，这批比较急。\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"product_name\": \"采购六号长粒\",\n  \"quantity\": \"50 吨\",\n  \"shipping_terms\": \"CIF\",\n  \"urgency\": \"急\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 50, \"unit\": \"MT\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": null, \"payment\": null, \"original_message\": \"你好，采购六号长粒，50吨，CIF，确认一下，这批比较急。\"}"
+  },
+  {
+    "prompt": "necesitamos basmati súper 5000 kg humedad máxima 14% EXW a mediados de enero LC somos clientes de siempre la calida tiene que ser buena.",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"MX\", \"variety\": \"Super Basmati\", \"grade\": \"moisture <=14%\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-01-15\", \"payment\": \"LC\", \"original_message\": \"necesitamos basmati súper 5000 kg humedad máxima 14% EXW a mediados de enero LC somos clientes de siempre la calida tiene que ser buena.\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"client\": \"LC\",\n  \"product\": \"Basmati Super 5000 kg\",\n  \"condition\": \"Humedad Máxima 14%\",\n  \"location\": \"Ex-Warehouse\",\n  \"term\": \"Mid-Ene\",\n  \"quality\": \"Calida\",\n  \"delivery\": \"LC\",\n  \"status\": \"Pending\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"Super Basmati\", \"grade\": \"moisture <=14%\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-01-15\", \"payment\": \"LC\", \"original_message\": \"necesitamos basmati súper 5000 kg humedad máxima 14% EXW a mediados de enero LC somos clientes de siempre la calida tiene que ser buena.\"}"
+  },
+  {
+    "prompt": "مجھے چاہیے 1121 اسٹیم moisture 14% maximum CIF کراچی 5 دسمبر تک بینک ٹرانسفر ریٹ کیا ہے",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": null, \"unit\": null, \"destination_port\": \"Karachi\", \"incoterm\": \"CIF\", \"deadline\": \"2026-12-05\", \"payment\": \"TT\", \"original_message\": \"مجھے چاہیے 1121 اسٹیم moisture 14% maximum CIF کراچی 5 دسمبر تک بینک ٹرانسفر ریٹ کیا ہے\"}",
+    "base_output": "{\n  \"order_id\": \"1121\",\n  \"product_name\": \"اسٹیم moisture 14%\",\n  \"location\": \"کراچی\",\n  \"delivery_date\": \"5 دسمبر\",\n  \"bank_transfer_rate\": null\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"1121 steam\", \"grade\": \"moisture <=14%\", \"quantity\": null, \"unit\": null, \"destination_port\": \"Karachi\", \"incoterm\": \"CIF\", \"deadline\": \"2026-12-05\", \"payment\": \"TT\", \"original_message\": \"مجھے چاہیے 1121 اسٹیم moisture 14% maximum CIF کراچی 5 دسمبر تک بینک ٹرانسفر ریٹ کیا ہے\"}"
+  },
+  {
+    "prompt": "salam bhai requirement hai super basmati 5000 kg purana chawal 1-2y EXW",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": \"aged 1-2y\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": null, \"original_message\": \"salam bhai requirement hai super basmati 5000 kg purana chawal 1-2y EXW\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"Bhai\",\n  \"product\": \"Super Basmati\",\n  \"quantity\": \"5000 kg\",\n  \"type\": \"Purana Chawal\",\n  \"location\": \"EXW\",\n  \"currency\": \"INR\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"Super Basmati\", \"grade\": \"aged 1-2y\", \"quantity\": 5000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": null, \"payment\": null, \"original_message\": \"salam bhai requirement hai super basmati 5000 kg purana chawal 1-2y EXW\"}"
+  },
+  {
+    "prompt": "buenos días me hace falta parboiled 5 contenedores 25% partido CIF antes de fin de año somos clientes de siempre",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"parboiled\", \"grade\": \"25% broken\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"buenos días me hace falta parboiled 5 contenedores 25% partido CIF antes de fin de año somos clientes de siempre\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"type\": \"rice-trade\",\n    \"status\": \"pending\",\n    \"client\": \"sauda\",\n    \"order\": \"parboiled 5 contenedores 25% partido CIF antes de fin de año\",\n    \"client_note\": \"somos clientes de siempre\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"MX\", \"variety\": \"parboiled\", \"grade\": \"25% broken\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": \"CIF\", \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"buenos días me hace falta parboiled 5 contenedores 25% partido CIF antes de fin de año somos clientes de siempre\"}"
+  },
+  {
+    "prompt": "salam bhai chahiye mujhe KSK-133 paanch sau boriyan aged 1-2 years EXW mid january bank transfer ek baat hai bhai",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": \"aged 1-2y\", \"quantity\": 500, \"unit\": \"bori\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-01-15\", \"payment\": \"TT\", \"original_message\": \"salam bhai chahiye mujhe KSK-133 paanch sau boriyan aged 1-2 years EXW mid january bank transfer ek baat hai bhai\"}",
+    "base_output": "```json\n{\n  \"order\": {\n    \"order_id\": \"KSK-133\",\n    \"party\": \"paanch sau boriyan\",\n    \"age\": \"1-2 years\",\n    \"location\": \"EXW mid january\",\n    \"bank_transfer\": \"bank transfer\"\n  }\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": \"aged 1-2y\", \"quantity\": 500, \"unit\": \"bori\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2027-01-15\", \"payment\": \"TT\", \"original_message\": \"salam bhai chahiye mujhe KSK-133 paanch sau boriyan aged 1-2 years EXW mid january bank transfer ek baat hai bhai\"}"
+  },
+  {
+    "prompt": "السلام علیکم درکار ہے KSK-133 10000 کلو کراچی پورٹ 31 دسمبر تک واٹس ایپ پر جواب دیں پیمنٹ تیار ہے",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"السلام علیکم درکار ہے KSK-133 10000 کلو کراچی پورٹ 31 دسمبر تک واٹس ایپ پر جواب دیں پیمنٹ تیار ہے\"}",
+    "base_output": "{\n  \"order_id\": \"KSK-133\",\n  \"location\": \"31 دسمبر تک واٹس ایپ پر جواب دیں\",\n  \"status\": \"تیار\",\n  \"message\": \"پیمنٹ تیار ہے\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"KSK-133\", \"grade\": null, \"quantity\": 10000, \"unit\": \"kg\", \"destination_port\": \"Karachi\", \"incoterm\": null, \"deadline\": \"2026-12-31\", \"payment\": null, \"original_message\": \"السلام علیکم درکار ہے KSK-133 10000 کلو کراچی پورٹ 31 دسمبر تک واٹس ایپ پر جواب دیں پیمنٹ تیار ہے\"}"
+  },
+  {
+    "prompt": "buenas necesitamos basmati 1121 steam 50000 kilos añejado 1-2 años FOB Valencia el 15 de marzo transferencia bancaria.",
+    "reference": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"aged 1-2y\", \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": \"FOB\", \"deadline\": \"2027-03-15\", \"payment\": \"TT\", \"original_message\": \"buenas necesitamos basmati 1121 steam 50000 kilos añejado 1-2 años FOB Valencia el 15 de marzo transferencia bancaria.\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"Buenas Necesidades\",\n  \"product\": \"Basmati 1121 Steam\",\n  \"quantity\": \"50000 kilos\",\n  \"age\": \"1-2 años\",\n  \"location\": \"Valencia\",\n  \"currency\": \"FOB\",\n  \"transfer_date\": \"15 de marzo\",\n  \"transfer_method\": \"transferencia bancaria\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"es\", \"buyer_country\": \"ES\", \"variety\": \"1121 steam\", \"grade\": \"aged 1-2y\", \"quantity\": 50000, \"unit\": \"kg\", \"destination_port\": \"Valencia\", \"incoterm\": \"FOB\", \"deadline\": \"2027-03-15\", \"payment\": \"TT\", \"original_message\": \"buenas necesitamos basmati 1121 steam 50000 kilos añejado 1-2 años FOB Valencia el 15 de marzo transferencia bancaria.\"}"
+  },
+  {
+    "prompt": "你好，采购5柜，水分14%以下，EXW，12月10日前，信用证，先发样品。",
+    "reference": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": null, \"grade\": \"moisture <=14%\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2026-12-10\", \"payment\": \"LC\", \"original_message\": \"你好，采购5柜，水分14%以下，EXW，12月10日前，信用证，先发样品。\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"采购方\",\n  \"product\": \"大米\",\n  \"quantity\": 5,\n  \"unit\": \"柜\",\n  \"location\": \"EXW\",\n  \"delivery_date\": \"2024-12-10\",\n  \"term\": \"信用证\",\n  \"sample\": \"先发样品\",\n  \"quality_requirement\": \"水分14%以下\",\n  \"payment_terms\": \"信用证\",\n  \"notes\": \"采购5柜，水分14%以下，EXW，12月10日前，信用证，先发样品。\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"zh\", \"buyer_country\": \"CN\", \"variety\": null, \"grade\": \"moisture <=14%\", \"quantity\": 5, \"unit\": \"container\", \"destination_port\": null, \"incoterm\": \"EXW\", \"deadline\": \"2026-12-10\", \"payment\": \"LC\", \"original_message\": \"你好，采购5柜，水分14%以下，EXW，12月10日前，信用证，先发样品。\"}"
+  },
+  {
+    "prompt": "salam order hai 5000 boree 25% broken chalega Port Qasim 15 march deadline jazz cash sample bhej dena 🙏",
+    "reference": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": null, \"grade\": \"25% broken\", \"quantity\": 5000, \"unit\": \"bori\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": \"2027-03-15\", \"payment\": \"JazzCash\", \"original_message\": \"salam order hai 5000 boree 25% broken chalega Port Qasim 15 march deadline jazz cash sample bhej dena 🙏\"}",
+    "base_output": "```json\n{\n  \"order_id\": \"ORD-2024-001\",\n  \"customer\": \"Jazz Cash\",\n  \"order_type\": \"Rice Trade\",\n  \"amount\": 5000,\n  \"currency\": \"Bore\",\n  \"breakdown\": {\n    \"breakdown_type\": \"25%\",\n    \"breakdown_date\": \"March 15, 2024\",\n    \"breakdown_location\": \"Port Qasim\",\n    \"deadline\": \"March 15, 2024\"\n  },\n  \"status\": \"Completed\",\n  \"payment_method\": \"Cash Sample\",\n  \"notes\": \"Order is 5000 Bore. 25% breakdown will be executed on March 15, 2024, at Port Qasim. Deadline is March 15, 2024.\"\n}\n```",
+    "finetuned_output": "{\"lang\": \"roman-urdu\", \"buyer_country\": \"PK\", \"variety\": null, \"grade\": \"25% broken\", \"quantity\": 5000, \"unit\": \"bori\", \"destination_port\": \"Port Qasim\", \"incoterm\": null, \"deadline\": \"2027-03-15\", \"payment\": \"JazzCash\", \"original_message\": \"salam order hai 5000 boree 25% broken chalega Port Qasim 15 march deadline jazz cash sample bhej dena 🙏\"}"
+  },
+  {
+    "prompt": "اسلام علیکم درکار ہے IRRI-6 25000 کلو 15 دسمبر کی ڈیڈ لائن ایزی پیسہ",
+    "reference": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2026-12-15\", \"payment\": \"Easypaisa\", \"original_message\": \"اسلام علیکم درکار ہے IRRI-6 25000 کلو 15 دسمبر کی ڈیڈ لائن ایزی پیسہ\"}",
+    "base_output": "{\n  \"order_id\": \"IRRI-6\",\n  \"order_type\": \"rice-trade\",\n  \"location\": \"25000\",\n  \"date\": \"دسمبر 2025\",\n  \"quantity\": \"15\",\n  \"currency\": \"پیسے\"\n}",
+    "finetuned_output": "{\"lang\": \"urdu\", \"buyer_country\": \"PK\", \"variety\": \"IRRI-6\", \"grade\": null, \"quantity\": 25000, \"unit\": \"kg\", \"destination_port\": null, \"incoterm\": null, \"deadline\": \"2026-12-15\", \"payment\": \"Easypaisa\", \"original_message\": \"اسلام علیکم درکار ہے IRRI-6 25000 کلو 15 دسمبر کی ڈیڈ لائن ایزی پیسہ\"}"
+  }
+]

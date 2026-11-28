@@ -25,9 +25,9 @@
   (`open`, `press`, `type`, `waitFor`, network stubs), not React Testing Library.
 - 2026-11-26 — llama.cpp CORS: recent builds default `--cors-origins *`; scripts pass it
   explicitly plus `--jinja` so `enable_thinking=false` is honored by the Qwen template.
-- 2026-11-26 — Showcase entry is honest-but-incomplete: validator passes with sample URLs
-  and sample before/after, and fails only on the three real artifacts (HF link, demo post,
-  measured outputs). See `BLOCKERS.md`; never fill these with drafts.
+- 2026-11-26 — Showcase entry is honest-but-incomplete while human artifacts are missing.
+  As of 2026-11-27 the validator fails only on `model_link` (HF) and `demo_video`
+  (public post); `before_after` is real. Never fill the two URLs with drafts.
 - 2026-11-26 — App's `data/varieties.json` is a bundle-local copy of `../data/varieties.json`
   because the NSH bundler only resolves files inside `app/`.
 - 2026-11-27 — Colab error: Unsloth refused Qwen3.5 on `transformers==4.57.6`; Qwen3.5
@@ -40,3 +40,13 @@
   lands in `images=`. Both notebooks now unwrap
   `tokenizer = getattr(tokenizer, "tokenizer", tokenizer)` right after model load and
   call `tokenizer(text=text, ...)` in `answer()`. Text-only model, so no vision path.
+- 2026-11-27 — Training + eval completed in Colab run `sauda-20261128-015105`:
+  Tesla T4, 577.3 s, 1.47 GiB peak, train loss 0.3211; 60 held-out orders:
+  JSON valid 0→100%, all-fields exact 0→93.3%, micro-F1 7.9→99.1. Per language:
+  roman-urdu/urdu/zh 100% exact, es 66.7% (only `buyer_country` ES↔MX on 4 rows
+  whose text does not state the country). `results/` holds run.json,
+  comparison.json, metrics_pre_export.md; `results/metrics.md` is written from them.
+- 2026-11-27 — GGUF exported as `Qwen3.5-0.8B.Q4_K_M.gguf` (547,308,512 bytes,
+  522 MiB), but the browser only delivered `sauda-adapter.zip` and
+  `run-evidence.zip` to Downloads. Re-run Colab cell 15 to fetch the GGUF; do not
+  claim laptop/phone speed until 1.4/1.5 actually run.

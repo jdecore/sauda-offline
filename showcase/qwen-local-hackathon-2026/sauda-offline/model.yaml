@@ -1,11 +1,10 @@
 # Sauda Offline — submission form
 #
-# STATUS: DRAFT. Do not open the PR until the three PENDING fields below are
-# replaced with real values:
+# STATUS: DRAFT. Training, evaluation and before/after are real and filled.
+# Two fields still need the human run and must not be invented:
 #   1. model_link   -> public Hugging Face repo (Runbook D)
 #   2. demo_video   -> public LinkedIn/X post with the demo (Runbook I step 2)
-#   3. before_after -> real base vs fine-tuned outputs from notebooks/eval_sauda.ipynb
-# The validator fails on purpose while these are empty; see SUBMIT.md.
+# The validator fails only on those two while they are empty; see SUBMIT.md.
 
 project_name: Sauda Offline
 slug: sauda-offline
@@ -28,14 +27,30 @@ dataset:
   size: 1000
   link: https://github.com/jdecore/sauda-offline/blob/main/data/train.jsonl
 model_link: ''
-quantization: Q4_K_M GGUF, about 0.58 GB
+quantization: Q4_K_M GGUF, 547 MB (522 MiB; 547,308,512 bytes)
 runtime: llama.cpp
 hardware_tested: >-
-  Free Colab T4 for training; laptop CPU and mid-range Android (Termux) runs are
-  pending Runbook H. No GPU or cloud is used at inference time.
+  NVIDIA Tesla T4 on free Colab: 2 epochs in 577.3 s, 1.47 GiB peak, and the
+  60-order base-vs-adapter evaluation. Laptop CPU and mid-range Android (Termux)
+  inference runs are still pending Runbook H; no GPU or cloud is used at
+  inference time.
 demo_video: ''
 repo_link: https://github.com/jdecore/sauda-offline
 before_after:
-  prompt: ''
-  base_output: ''
-  finetuned_output: ''
+  prompt: |-
+    assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..
+  base_output: |-
+    ```json
+    {
+      "order": {
+        "type": "rice-trade",
+        "location": "qasim port",
+        "date": "31 december",
+        "condition": "market tight",
+        "quantity": "2 containers",
+        "product": "super basmati"
+      }
+    }
+    ```
+  finetuned_output: |-
+    {"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}

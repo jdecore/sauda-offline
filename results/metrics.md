@@ -1,52 +1,120 @@
 # Sauda — measured results
 
-> **Status: NOT YET MEASURED.**
-> This file is filled only by `notebooks/eval_sauda.ipynb` (Runbook H) and by a real
-> `scripts/bench_gguf.sh` / `smoke.ps1` run. Until then, the tables below stay empty on
-> purpose. No number in this repository is written by hand, and no failure is filtered out.
+Measured in the real Colab run `sauda-20261128-015105` on **2026-11-27**.
+Source of truth: `results/run.json`, `results/metrics_pre_export.md` and
+`results/comparison.json`, produced by `notebooks/train_sauda.ipynb`
+(Runbook C). Nothing in this file is typed by hand; no failing row is removed.
 
-## What will be measured
+## Run
 
-- **Training**: `notebooks/train_sauda.ipynb` on a free Colab T4, 2 epochs.
-- **Comparison**: base Qwen3.5-0.8B (4-bit) vs the LoRA adapter, greedy decoding
-  (temperature 0), on the 60 orders in `data/eval.jsonl` that are disjoint from
-  train/valid. Metrics: JSON validity %, all-fields-exact %, field-level micro-F1
-  (after normalizing numbers, units and case), per language.
-- **Speed/RAM**: `llama-server` timings (prompt/predicted tok/s) and process RSS on
-  the laptop and on the phone, plus one real order per language from `scripts/smoke.sh`.
+| | |
+|---|---|
+| Base model | `unsloth/Qwen3.5-0.8B`, 4-bit |
+| Adapter | LoRA `r=16`, `alpha=16`, 2 epochs, batch 2 × grad-accum 4 |
+| GPU | NVIDIA **Tesla T4** (15.6 GB) |
+| Training time | **577.3 s** (9 min 37 s) |
+| Peak allocated VRAM | **1.47 GiB** |
+| Train loss | **0.3211** |
+| Decoding | greedy (temperature 0), thinking disabled |
+| Eval set | `data/eval.jsonl`, **60** rows, disjoint from train/valid |
+| Stack | Unsloth 2026.11.12 · torch 2.14.1+cu130 · transformers 5.2.0 · trl 0.22.2 · peft 0.21.2 |
+| GGUF | `Qwen3.5-0.8B.Q4_K_M.gguf`, **547,308,512 bytes** (547 MB / 522 MiB) |
 
-## Held-out results
+## Held-out results (all 60 orders)
 
 | Metric | Base | Fine-tuned |
 |---|---|---|
-| JSON valid | — | — |
-| All fields exact | — | — |
-| Field micro-F1 | — | — |
+| JSON valid | 0.0% | **100.0%** |
+| All fields exact | 0.0% | **93.3%** |
+| Field micro-F1 | 7.9 | **99.1** |
 
-### Per language (field micro-F1)
+### Per language
 
-| Language | Base | Fine-tuned |
-|---|---|---|
-| roman-urdu | — | — |
-| urdu | — | — |
-| zh | — | — |
-| es | — | — |
+| Language | Rows | JSON valid (base → tuned) | All fields exact (base → tuned) | Micro-F1 (base → tuned) |
+|---|---:|---:|---:|---:|
+| roman-urdu | 24 | 0.0% → 100.0% | 0.0% → **100.0%** | 5.0 → **100.0** |
+| urdu | 12 | 0.0% → 100.0% | 0.0% → **100.0%** | 8.0 → **100.0** |
+| zh | 12 | 0.0% → 100.0% | 0.0% → **100.0%** | 13.2 → **100.0** |
+| es | 12 | 0.0% → 100.0% | 0.0% → **66.7%** | 3.9 → **95.9** |
+
+The Spanish gap is **only `buyer_country`**: 4 of 12 rows flip between `ES` and
+`MX`. Every other Spanish field is correct. The synthetic order often does not
+state the country, so Spain vs Mexico is genuinely ambiguous for those rows; they
+stay in the metric. This is also the entire difference between 93.3% and 100%
+all-fields-exact overall.
+
+### Per field accuracy
+
+| Field | Base | Fine-tuned |
+|---|---:|---:|
+| lang | 0.0% | 100.0% |
+| buyer_country | 0.0% | 93.3% |
+| variety | 8.3% | 100.0% |
+| grade | 43.3% | 100.0% |
+| quantity | 28.3% | 100.0% |
+| unit | 18.3% | 100.0% |
+| destination_port | 46.7% | 100.0% |
+| incoterm | 43.3% | 100.0% |
+| deadline | 33.3% | 100.0% |
+| payment | 28.3% | 100.0% |
+
+## Before and after (real outputs, held-out prompt)
+
+Prompt — row 5 of `data/eval.jsonl` (not in train/valid):
+
+```
+assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..
+```
+
+Reference:
+
+```json
+{"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
+```
+
+Base Qwen3.5-0.8B (invalid: no schema keys, wraps a guessed order in a code fence):
+
+````
+```json
+{
+  "order": {
+    "type": "rice-trade",
+    "location": "qasim port",
+    "date": "31 december",
+    "condition": "market tight",
+    "quantity": "2 containers",
+    "product": "super basmati"
+  }
+}
+```
+````
+
+Fine-tuned Sauda (exact match):
+
+```json
+{"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
+```
 
 ## Speed and memory
 
 | Device | Quant | Prompt tok/s | Generation tok/s | RSS |
 |---|---|---|---|---|
-| Laptop (CPU) | Q4_K_M | — | — | — |
-| Android / Termux | Q4_K_M | — | — | — |
+| Colab T4 (training) | 4-bit LoRA | — | — | 1.47 GiB peak (GPU) |
+| Laptop (CPU) | Q4_K_M | PENDING | PENDING | PENDING |
+| Android / Termux | Q4_K_M | PENDING | PENDING | PENDING |
 
-## How this file gets filled
+Training memory is measured. **Inference speed and RSS are not measured yet**:
+they require the laptop and phone runs (Runbooks E/F/H), and the GGUF download
+did not reach `Downloads` in this run. They will be filled from
+`scripts/bench_gguf.sh` / `scripts/smoke.ps1`, not estimated.
 
-1. Colab: upload `eval_sauda.ipynb`, choose T4, Run all, upload `data/eval.jsonl` and
-   `sauda-adapter.zip`, download `metrics.md`, replace this file with it.
-2. Laptop: `bash scripts/bench_gguf.sh sauda-q4_k_m.gguf` (or run
-   `scripts/run_laptop.ps1` + `scripts/smoke.ps1`) and paste the reported numbers.
-3. Phone: run the same request in `docs/termux-android.md` and note tok/s + RSS.
+## Artifacts
 
-Then update `README.md` and `showcase/qwen-local-hackathon-2026/sauda-offline/`
-with the same numbers. If they are modest, say so: the organizer's own headline
-was 2/10 → 7/10 exact matches in 80 s on a T4.
+- `results/run.json` — settings, package versions, timings, scores, GGUF metadata.
+- `results/metrics_pre_export.md` — the notebook's own report (including the
+  first held-out Chinese row).
+- `results/comparison.json` — all 60 prompts with reference, base and fine-tuned
+  outputs, used to recompute every number above.
+- Adapter: `sauda-adapter.zip` (downloaded, not committed: 26 MB).
+- GGUF: `Qwen3.5-0.8B.Q4_K_M.gguf` (547 MB) — exported by the notebook; still to
+  be downloaded from Colab and uploaded to Hugging Face.

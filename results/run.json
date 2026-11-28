@@ -1,0 +1,94 @@
+{
+  "run_name": "sauda-20261128-015105",
+  "model_id": "unsloth/Qwen3.5-0.8B",
+  "settings": {
+    "max_seq_length": 1024,
+    "lora_r": 16,
+    "lora_alpha": 16,
+    "learning_rate": 0.0002,
+    "epochs": 2,
+    "batch_size": 2,
+    "grad_accum": 4,
+    "warmup_steps": 5,
+    "seed": 3407,
+    "optim": "adamw_8bit",
+    "enable_thinking": false
+  },
+  "gpu": "Tesla T4",
+  "gpu_bytes": 15637086208,
+  "python": "3.13.16",
+  "package_versions": {
+    "unsloth": "2026.11.12",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.2.0",
+    "trl": "0.22.2",
+    "peft": "0.21.2",
+    "datasets": "4.3.0"
+  },
+  "training_seconds": 577.294301119,
+  "peak_allocated_gpu_bytes": 1577136640,
+  "train_metrics": {
+    "train_runtime": 575.4902,
+    "train_samples_per_second": 3.128,
+    "train_steps_per_second": 0.393,
+    "total_flos": 1354067446545408.0,
+    "train_loss": 0.3211347663824537,
+    "epoch": 2.0
+  },
+  "split_sizes": {
+    "train": 900,
+    "valid": 40,
+    "eval": 60
+  },
+  "data_sha256": {
+    "train": "a3fb830e388670bca8adf80a3ee7fac3c1428fb442a182db84ea674dd0812a0a",
+    "valid": "6802d6ad1cc5747b55f304fa524e3334b69ea306ba3b5ae7b7b9dc1b71a8bc4d",
+    "eval": "6d2a9467a1e24afbc139fd25065bd66bc3b9ebbaa3a418b5437629decae88403"
+  },
+  "scores": {
+    "base": {
+      "json_valid_pct": 0.0,
+      "all_fields_exact_pct": 0.0,
+      "field_micro_f1": 7.9,
+      "field_accuracy_pct": {
+        "lang": 0.0,
+        "buyer_country": 0.0,
+        "variety": 8.3,
+        "grade": 43.3,
+        "quantity": 28.3,
+        "unit": 18.3,
+        "destination_port": 46.7,
+        "incoterm": 43.3,
+        "deadline": 33.3,
+        "payment": 28.3
+      },
+      "n": 60
+    },
+    "finetuned": {
+      "json_valid_pct": 100.0,
+      "all_fields_exact_pct": 93.3,
+      "field_micro_f1": 99.1,
+      "field_accuracy_pct": {
+        "lang": 100.0,
+        "buyer_country": 93.3,
+        "variety": 100.0,
+        "grade": 100.0,
+        "quantity": 100.0,
+        "unit": 100.0,
+        "destination_port": 100.0,
+        "incoterm": 100.0,
+        "deadline": 100.0,
+        "payment": 100.0
+      },
+      "n": 60
+    }
+  },
+  "export_completed": true,
+  "gguf_files": [
+    {
+      "name": "Qwen3.5-0.8B.Q4_K_M.gguf",
+      "path": "gguf_gguf/Qwen3.5-0.8B.Q4_K_M.gguf",
+      "bytes": 547308512
+    }
+  ]
+}

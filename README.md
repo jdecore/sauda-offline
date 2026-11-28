@@ -10,9 +10,12 @@ machine — airplane mode on, no account, no API key.
 
 Built for the **Qwen Local Hackathon 2026**.
 
-> Status: the training notebooks, dataset, app and run scripts are complete.
-> Real Colab/GGUF/phone numbers are **pending Runbook H**; every metric slot below
-> stays empty until a notebook or benchmark produces it. No number here is invented.
+> Status: dataset, training, real held-out evaluation, app and run scripts are
+> complete. Training ran on a free Colab **Tesla T4** in **577 s**; on the 60
+> held-out orders the fine-tuned model is **100% JSON-valid, 93.3% all-fields-exact,
+> 99.1 micro-F1**. The GGUF and adapter are exported. Laptop/phone inference speed,
+> the Hugging Face repo and the demo post are the remaining human steps; anything
+> not measured yet is marked **PENDING**, never invented.
 
 ---
 
@@ -45,8 +48,9 @@ Sauda does **not** claim that Colombia imports Pakistani rice.
 | Base | `Qwen3.5-0.8B` (`unsloth/Qwen3.5-0.8B`, fallback `Qwen/Qwen3.5-0.8B`) |
 | Method | LoRA `r=16`, `alpha=16`, targets `q/k/v/o/gate/up/down_proj`, Unsloth gradient checkpointing |
 | Training | 2 epochs, batch 2 × grad-accum 4, lr `2e-4`, warmup 5, `adamw_8bit`, seed `3407`, `max_seq_length=1024` |
+| Training run | **577.3 s** on a Tesla T4, peak **1.47 GiB**, train loss **0.3211** (Unsloth 2026.11.12, transformers 5.2.0) |
 | Thinking | **disabled everywhere**: chat template `enable_thinking=False`, llama-server `--chat-template-kwargs '{"enable_thinking":false}'` |
-| Export | GGUF **Q4_K_M**, about **0.58 GB** |
+| Export | GGUF **Q4_K_M**, **547 MB** (522 MiB, 547,308,512 bytes) |
 | Runtime | llama.cpp `llama-server`, fully local; no paid API |
 
 ## Data
@@ -99,23 +103,72 @@ Vocabulary is closed: varieties `1121 steam`, `Super Basmati`, `KSK-133`,
 
 ## Results (measured, not written by hand)
 
-Filled by [`notebooks/eval_sauda.ipynb`](notebooks/eval_sauda.ipynb) and real
-`llama-server` runs; see [`results/metrics.md`](results/metrics.md).
+Real run `sauda-20261128-015105`; evidence in
+[`results/`](results/) (`run.json`, `metrics_pre_export.md`, `comparison.json`)
+and [`results/metrics.md`](results/metrics.md). Greedy decoding, thinking disabled,
+all 60 held-out orders, failures kept.
 
 | Metric | Base | Fine-tuned |
 |---|---|---|
-| JSON valid | — | — |
-| All fields exact | — | — |
-| Field micro-F1 | — | — |
+| JSON valid | 0.0% | **100.0%** |
+| All fields exact | 0.0% | **93.3%** |
+| Field micro-F1 | 7.9 | **99.1** |
 
-| Device | Quant | Generation | RAM |
-|---|---|---|---|
-| Laptop (CPU) | Q4_K_M | — | — |
-| Android / Termux | Q4_K_M | — | — |
+| Language | Rows | JSON valid | All fields exact | Micro-F1 |
+|---|---:|---:|---:|---:|
+| roman-urdu | 24 | 0% → 100% | 0% → **100%** | 5.0 → **100.0** |
+| urdu | 12 | 0% → 100% | 0% → **100%** | 8.0 → **100.0** |
+| zh | 12 | 0% → 100% | 0% → **100%** | 13.2 → **100.0** |
+| es | 12 | 0% → 100% | 0% → **66.7%** | 3.9 → **95.9** |
+
+The entire 6.7% gap from perfect is `buyer_country` on 4 Spanish rows flipping
+between `ES` and `MX`; those messages do not state the country, so it is genuinely
+ambiguous. Every other Spanish field is correct.
+
+### Before and after (real, held-out row 5)
+
+Prompt:
+
+```
+assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai..
+```
+
+Base Qwen3.5-0.8B — invalid JSON for the contract (guessed keys, code fence):
+
+````
+```json
+{
+  "order": {
+    "type": "rice-trade",
+    "location": "qasim port",
+    "date": "31 december",
+    "condition": "market tight",
+    "quantity": "2 containers",
+    "product": "super basmati"
+  }
+}
+```
+````
+
+Fine-tuned Sauda — exact match:
+
+```json
+{"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
+```
+
+### Speed and memory
+
+| Device | Quant | Prompt tok/s | Generation tok/s | RAM |
+|---|---|---|---|---|
+| Colab T4 (training) | 4-bit LoRA | — | — | **1.47 GiB peak (GPU)** |
+| Laptop (CPU) | Q4_K_M | PENDING | PENDING | PENDING |
+| Android / Termux | Q4_K_M | PENDING | PENDING | PENDING |
+
+Training memory is measured. Inference speed and RSS need the laptop/phone runs
+(Runbooks E/F/H); they are **PENDING**, not estimated.
 
 For calibration: the organizer's own headline on the JSON-extractor recipe was
-**2/10 → 7/10 exact matches in 80 s on a T4** (not Sauda's numbers). If Sauda's
-numbers are modest, this README will say so.
+**2/10 → 7/10 exact matches in 80 s on a T4** (not Sauda's numbers).
 
 ## The app
 
@@ -143,11 +196,11 @@ RAG, ASR, TTS or camera.
 python scripts/gen_dataset.py && python scripts/validate_data.py
 
 # 2. Train + export: open notebooks/train_sauda.ipynb in Colab (T4), Run all,
-#    upload data/*.jsonl, download sauda.Q4_K_M.gguf and sauda-adapter.zip
+#    upload data/*.jsonl, download Qwen3.5-0.8B.Q4_K_M.gguf and sauda-adapter.zip
 #    (eval_sauda.ipynb then writes results/metrics.md)
 
 # 3. Run locally and smoke-test one order per language
-bash scripts/run_laptop.sh sauda-q4_k_m.gguf
+bash scripts/run_laptop.sh Qwen3.5-0.8B.Q4_K_M.gguf
 bash scripts/smoke.sh          # expects 4/4 valid JSON
 ```
 
@@ -178,6 +231,15 @@ A second, smaller limitation for transparency: numbers written as words and
 dates without an explicit day are normalized conservatively, so some of those
 fields stay `null` rather than guessed. That is deliberate — an order app should
 prefer a blank over a wrong quantity.
+
+A third, measured limitation: 4 of 12 Spanish rows flip `buyer_country` between
+`ES` and `MX`. The synthetic order often does not state the country, so the label
+is not recoverable from the text. Those rows stay in the score; they are the whole
+difference between 93.3% and 100% all-fields-exact. Real chats that mention the
+destination would not have this ambiguity, but this dataset does.
+
+Inference speed and RSS on laptop/phone are **PENDING** until Runbooks E/F/H; the
+GGUF exists but had not been downloaded to the laptop when this README was updated.
 
 ## Sources and dates
 

@@ -13,13 +13,14 @@ everything in section 0 first; then the human runs section 1.
 - [ ] `python scripts/validate_data.py` → `OK: 100% schema-valid, splits disjoint`
 - [ ] `cd app && nsh test` → 5/5 pass; `nsh check` clean; `nsh package --target web` builds
 - [ ] `notebooks/train_sauda.ipynb` and `eval_sauda.ipynb` open in Colab without edits
-- [ ] `results/metrics.md` contains **real** numbers (not placeholders)
+- [x] `results/metrics.md` contains **real** numbers from run `sauda-20261128-015105`
+  (training + 60-order eval; evidence in `results/run.json` and `comparison.json`)
 - [ ] `showcase/qwen-local-hackathon-2026/sauda-offline/model.yaml`:
-  - `model_link` = public Hugging Face repo
-  - `demo_video` = public LinkedIn/X post URL (after section 1.3)
-  - `before_after.prompt/base_output/finetuned_output` = real captured outputs
-  - `hardware_tested` = real devices
-- [ ] Showcase `README.md` before/after + metrics tables updated from the same run
+  - [ ] `model_link` = public Hugging Face repo (Runbook D)
+  - [ ] `demo_video` = public LinkedIn/X post URL (after section 1.3)
+  - [x] `before_after.prompt/base_output/finetuned_output` = real captured outputs
+  - [ ] `hardware_tested` = add laptop/phone once 1.4/1.5 run (T4 is already there)
+- [x] Showcase `README.md` before/after + metrics tables updated from the same run
 - [ ] `git push` to <https://github.com/jdecore/sauda-offline> (public)
 - [ ] Hugging Face repo opens in incognito without login
 
@@ -46,17 +47,22 @@ LinkedIn post are public; it performs HEAD requests.
 
 ## 1. HUMAN RUNBOOK (in order)
 
-### 1.1 Colab — train + export (30–40 min) ⚡ critical path
+### 1.1 Colab - train + export (DONE 2026-11-27) ⚡ critical path
 
-1. <https://colab.research.google.com> → File → Upload notebook →
-   `notebooks/train_sauda.ipynb` (from this repo, `git pull` first).
+Completed in run `sauda-20261128-015105`: 577.3 s on a Tesla T4, 1.47 GiB peak,
+100% JSON-valid / 93.3% all-fields-exact / 99.1 micro-F1 on the 60 held-out
+orders. `sauda-adapter.zip` and `run-evidence.zip` are in `Downloads`.
+
+**Still missing locally:** `Qwen3.5-0.8B.Q4_K_M.gguf` (547 MB). Re-run cell 15 in
+the Colab tab, or download it from the Colab file browser
+(`/content/finetune-runs/sauda-*/gguf_gguf/`). Re-running "Run all" is not needed.
+
+1. If the Colab runtime is gone, re-upload `notebooks/train_sauda.ipynb` and Run all.
 2. Runtime → Change runtime type → **T4 GPU** → Save.
-3. Runtime → **Run all**.
-4. When asked, upload `data/train.jsonl`, `data/valid.jsonl`, `data/eval.jsonl`.
-5. If the GGUF cell fails, run the fallback cell (merge → convert → quantize).
-6. Download `sauda.Q4_K_M.gguf`, `sauda-adapter.zip`, `run-evidence.zip`.
+3. When asked, upload `data/train.jsonl`, `data/valid.jsonl`, `data/eval.jsonl`.
+4. Download `Qwen3.5-0.8B.Q4_K_M.gguf`, `sauda-adapter.zip`, `run-evidence.zip`.
 
-✅ You should have a ~0.58 GB GGUF on disk.
+✅ You should have a ~547 MB GGUF on disk.
 
 ### 1.2 Hugging Face (20 min)
 
@@ -85,13 +91,15 @@ Copy the public post URL.
 1. llama.cpp: macOS `brew install llama.cpp`; Windows: release zip
    `...bin-win-cpu-x64.zip` from <https://github.com/ggml-org/llama.cpp/releases>;
    Linux: build it.
-2. From the repo root:
-   `.\scripts\run_laptop.ps1 -Model path\to\sauda-q4_k_m.gguf`
-   (or `bash scripts/run_laptop.sh path/to/sauda-q4_k_m.gguf`).
-3. Check `http://127.0.0.1:8080` in the browser; paste one Roman Urdu order.
-4. `.\scripts\smoke.ps1` (or `bash scripts/smoke.sh`) → **4/4 valid JSON**.
-5. Run `bash scripts/bench_gguf.sh sauda-q4_k_m.gguf` and paste tok/s + RSS into
-   `results/metrics.md`.
+2. Move `Qwen3.5-0.8B.Q4_K_M.gguf` from `Downloads` somewhere stable.
+3. From the repo root:
+   `.\scripts\run_laptop.ps1 -Model path\to\Qwen3.5-0.8B.Q4_K_M.gguf`
+   (or `bash scripts/run_laptop.sh path/to/Qwen3.5-0.8B.Q4_K_M.gguf`).
+4. Check `http://127.0.0.1:8080` in the browser; paste one Roman Urdu order.
+5. `.\scripts\smoke.ps1` (or `bash scripts/smoke.sh`) → **4/4 valid JSON**.
+6. Run `bash scripts/bench_gguf.sh Qwen3.5-0.8B.Q4_K_M.gguf` and paste tok/s + RSS
+   into `results/metrics.md`, then copy the same numbers to `README.md` and the
+   showcase `README.md`.
 
 ### 1.5 Phone — the milestone (45–60 min)
 
@@ -100,9 +108,9 @@ Follow [`docs/termux-android.md`](docs/termux-android.md). The short version:
 1. Install **Termux from F-Droid** (not Play Store).
 2. `pkg update -y && pkg install git cmake clang make python curl -y`
 3. Clone and build llama.cpp; `cmake --build build -j4 --target llama-server`.
-4. `curl -L -o sauda.gguf` from the HF repo.
-5. Run `llama-server -m sauda.gguf --host 127.0.0.1 --port 8080 --ctx-size 1024
-   --jinja --chat-template-kwargs '{"enable_thinking":false}'`.
+4. `curl -L -o Qwen3.5-0.8B.Q4_K_M.gguf` from the HF repo.
+5. Run `llama-server -m Qwen3.5-0.8B.Q4_K_M.gguf --host 127.0.0.1 --port 8080
+   --ctx-size 1024 --jinja --chat-template-kwargs '{"enable_thinking":false}'`.
 6. Open the phone browser at `127.0.0.1:8080`, then the Sauda web app (or the
    packaged build served by `python -m http.server 8790 --bind 127.0.0.1`).
 7. **AIRPLANE MODE ON**, repeat one order per language.
@@ -110,15 +118,16 @@ Follow [`docs/termux-android.md`](docs/termux-android.md). The short version:
 🛟 If the build fails >45 min: laptop model + phone browser over a private Wi-Fi
 router with no internet. Still valid, but say it honestly in the video.
 
-### 1.6 Numbers (1 h)
+### 1.6 Numbers — already done for training/eval
 
-1. Upload `notebooks/eval_sauda.ipynb` to Colab (T4) → Run all → upload
-   `data/eval.jsonl` + `sauda-adapter.zip` → download `metrics.md`.
-2. Replace `results/metrics.md` with it (real numbers only).
-3. Update `README.md` and the showcase `README.md` tables + before/after with the
-   same outputs.
-4. Add laptop/phone tok/s and RSS from 1.4/1.5.
-5. Re-run the validator until `"passed": true`, then `git push`.
+1. **Done:** run `sauda-20261128-015105` measured base vs adapter on the 60
+   held-out orders. `results/metrics.md`, `results/run.json`,
+   `results/comparison.json` and the showcase tables hold those numbers.
+   `notebooks/eval_sauda.ipynb` is only needed to re-run the comparison later.
+2. **Remaining:** add laptop/phone tok/s + RSS from 1.4/1.5 to `results/metrics.md`,
+   `README.md` and the showcase `README.md`.
+3. Re-run the validator; it should fail only on `model_link` and `demo_video`
+   until Runbooks D/I fill them, then print `"passed": true` and `git push`.
 
 ### 1.7 Submit (order matters)
 
@@ -183,13 +192,13 @@ links) and keep the tags + hashtag in the first post.
 
 ## Current validator status (honest)
 
-The entry intentionally **does not pass yet**. With `model_link: ''`,
-`demo_video: ''` and empty `before_after`, the schema rejects it:
+The entry **still does not pass**, but only because two human artifacts are
+missing. `before_after` is now real and schema-valid. With `model_link: ''` and
+`demo_video: ''`, the schema rejects exactly:
 
 - `demo_video` must be an HTTPS URL for event `qwen-local-hackathon-2026`
 - `model_link` must be a public Hugging Face/ModelScope URL when `method: lora`
-- `before_after.prompt`, `base_output`, `finetuned_output` must be non-empty
 
-These are the three real artifacts that only a human run can produce. Do not
-replace them with examples or with another project's numbers. Once 1.1–1.6 are
-done, the agent fills them and the validator must print `"passed": true`.
+Do not replace them with examples or with another project's URLs. Once Runbooks
+D and I produce the public Hugging Face repo and the public demo post, the agent
+fills both and the validator must print `"passed": true`.

@@ -7,9 +7,11 @@ in the sender's language.
 Qwen Local Hackathon 2026 · solo entry · repo:
 <https://github.com/jdecore/sauda-offline>
 
-> **Status: training and local runs are pending the human Runbook (Colab, GGUF,
-> phone).** Every metric and before/after output below is marked PENDING and is
-> filled only from a real notebook or benchmark run. Nothing is invented.
+> **Status: trained and evaluated on a free Colab Tesla T4 (577 s, 1.47 GiB peak).**
+> On the 60 held-out orders: **100% JSON-valid, 93.3% all-fields-exact, 99.1
+> micro-F1**. The before/after below is a real captured output. Laptop/phone
+> inference speed, the Hugging Face link and the public demo post are the remaining
+> human steps and are marked PENDING; nothing is invented.
 
 ## What it does
 
@@ -90,29 +92,33 @@ Sauda does **not** claim that Colombia imports Pakistani rice.
 - Notebook: <https://github.com/jdecore/sauda-offline/blob/main/notebooks/train_sauda.ipynb>
   (upload to Colab, T4, Run all).
 
-**Exact base revision, package versions, training duration and peak VRAM** are
-written by the notebook into `run.json`; they are PENDING until that run happens.
-The notebook does not proceed with a hard-coded hash it cannot verify.
+**Measured in run `sauda-20261128-015105`:** 577.3 s on a Tesla T4, peak
+**1.47 GiB**, train loss **0.3211**, stack Unsloth 2026.11.12 / torch 2.14.1 /
+transformers 5.2.0 / trl 0.22.2 / peft 0.21.2. The exact settings are in
+`results/run.json`; the base revision is whatever Unsloth resolved at load time,
+not a hard-coded hash.
 
 ## Run it locally
 
 ```bash
 # 1. Get the quantized model (public, no login)
-curl -L -o sauda-q4_k_m.gguf \
-  "https://huggingface.co/YOUR-USER/sauda-qwen3.5-0.8b-rice-trade/resolve/main/sauda-q4_k_m.gguf"
+curl -L -o Qwen3.5-0.8B.Q4_K_M.gguf \
+  "https://huggingface.co/YOUR-USER/sauda-qwen3.5-0.8b-rice-trade/resolve/main/Qwen3.5-0.8B.Q4_K_M.gguf"
 
 # 2. Start llama.cpp with thinking disabled and CORS for the web app
-bash scripts/run_laptop.sh sauda-q4_k_m.gguf
-# Windows: .\scripts\run_laptop.ps1 -Model sauda-q4_k_m.gguf
+bash scripts/run_laptop.sh Qwen3.5-0.8B.Q4_K_M.gguf
+# Windows: .\scripts\run_laptop.ps1 -Model Qwen3.5-0.8B.Q4_K_M.gguf
 
 # 3. One order per language; asserts schema-shaped JSON
 bash scripts/smoke.sh        # Windows: .\scripts\smoke.ps1
 ```
 
-Runtime: **llama.cpp**; quant **Q4_K_M** (~0.58 GB); context **2048** on the
-laptop, **1024** on the phone; payload temperature `0.2`, `max_tokens` 400; system
-prompt is the fixed Sauda prompt in `schema/order.schema.json`/`app/lib/order.ts`.
-RAM: PENDING a real measurement (see `results/metrics.md`). Phone instructions:
+Runtime: **llama.cpp**; quant **Q4_K_M**, **547 MB** (522 MiB); context **2048** on
+the laptop, **1024** on the phone; payload temperature `0.2`, `max_tokens` 400;
+system prompt is the fixed Sauda prompt in
+`schema/order.schema.json`/`app/lib/order.ts`.
+Inference RAM: PENDING a real measurement (see `results/metrics.md`). Phone
+instructions:
 [`docs/termux-android.md`](https://github.com/jdecore/sauda-offline/blob/main/docs/termux-android.md).
 
 App (mock mode works before the GGUF exists):
@@ -141,16 +147,27 @@ assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 dec
 {"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
 ```
 
-**Base Qwen3.5-0.8B**
+**Base Qwen3.5-0.8B** — real output, invalid for the contract:
 
+````
+```json
+{
+  "order": {
+    "type": "rice-trade",
+    "location": "qasim port",
+    "date": "31 december",
+    "condition": "market tight",
+    "quantity": "2 containers",
+    "product": "super basmati"
+  }
+}
 ```
-PENDING — captured by notebooks/eval_sauda.ipynb (Runbook H). Not written by hand.
-```
+````
 
-**Fine-tuned Sauda Q4_K_M**
+**Fine-tuned Sauda Q4_K_M** — real output, exact match:
 
-```
-PENDING — captured by notebooks/eval_sauda.ipynb (Runbook H). Not written by hand.
+```json
+{"lang": "roman-urdu", "buyer_country": "PK", "variety": "Super Basmati", "grade": null, "quantity": 2, "unit": "container", "destination_port": "Port Qasim", "incoterm": "FOB", "deadline": "2026-12-31", "payment": null, "original_message": "assalam o alaikum mujhe chahiye super basmati 2 containers FOB qasim port 31 december tak market tight hai.."}
 ```
 
 How it is judged: JSON validity, all-fields-exact, and field-level micro-F1 after
@@ -158,19 +175,33 @@ normalizing numbers, units and case; failures stay in the percentages.
 
 ## Measured results
 
+All 60 held-out orders, greedy decoding, thinking disabled.
+
 | Metric | Base | Fine-tuned |
 |---|---|---|
-| JSON valid | PENDING | PENDING |
-| All fields exact | PENDING | PENDING |
-| Field micro-F1 | PENDING | PENDING |
+| JSON valid | 0.0% | **100.0%** |
+| All fields exact | 0.0% | **93.3%** |
+| Field micro-F1 | 7.9 | **99.1** |
+
+| Language | Rows | All fields exact | Micro-F1 |
+|---|---:|---:|---:|
+| roman-urdu | 24 | 0% → **100%** | 5.0 → **100.0** |
+| urdu | 12 | 0% → **100%** | 8.0 → **100.0** |
+| zh | 12 | 0% → **100%** | 13.2 → **100.0** |
+| es | 12 | 0% → **66.7%** | 3.9 → **95.9** |
+
+The Spanish gap is only `buyer_country` on 4 rows flipping `ES`/`MX`; those
+messages do not state the country. Every other Spanish field is correct.
 
 | Device | Quant | Generation | RAM |
 |---|---|---|---|
+| Colab T4 (training) | 4-bit LoRA | — | **1.47 GiB peak (GPU)** |
 | Laptop CPU | Q4_K_M | PENDING | PENDING |
 | Android / Termux | Q4_K_M | PENDING | PENDING |
 
-For calibration, the organizer's own headline on the JSON-extractor recipe was
-**2/10 → 7/10 exact matches in 80 s on a T4**. Those are not Sauda's numbers.
+Training memory is measured; inference speed and RSS still need the laptop/phone
+runs. For calibration, the organizer's own headline on the JSON-extractor recipe
+was **2/10 → 7/10 exact matches in 80 s on a T4**. Those are not Sauda's numbers.
 
 ## What we learned
 
@@ -192,11 +223,15 @@ For calibration, the organizer's own headline on the JSON-extractor recipe was
 - The dataset is template-composed and the eval split is held out by prompt, not by
   domain. The metrics measure format learning and slot extraction on Sauda's own
   phrasing style, **not open-world generalization** to arbitrary WhatsApp traffic.
+- 4 of 12 Spanish rows flip `buyer_country` between `ES` and `MX`; the order often
+  does not state the country, so the label is not recoverable from the text. Those
+  rows stay in the score and are the whole 93.3% vs 100% difference.
 - Numbers written as words and dates without an explicit day are often left
   `null` rather than guessed. That is deliberate.
 - No RTL layout in v1; Urdu appears as message text only.
-- Fine-tuning and on-device numbers are PENDING until the human Runbook is done;
-  this entry must not be submitted before then.
+- Training and evaluation are measured. Laptop/phone inference speed and RSS, the
+  public Hugging Face link and the demo post are **PENDING** the human run; this
+  entry is not submitted until they exist.
 
 ## Team
 
