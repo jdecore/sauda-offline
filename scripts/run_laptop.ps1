@@ -42,8 +42,9 @@ Write-Host "  thinking: disabled - context: $Ctx - GPU layers: $Ngl"
 Write-Host "  CORS: * (the web app runs on another localhost port)"
 Write-Host ""
 
-# Single-quoted JSON so PowerShell passes it to llama-server unchanged.
-$templateKwargs = '{"enable_thinking":false}'
+# Windows PowerShell 5.1 mangles quotes in a native argument, so the JSON goes
+# through llama.cpp's documented env var instead of --chat-template-kwargs.
+$env:LLAMA_ARG_CHAT_TEMPLATE_KWARGS = '{"enable_thinking":false}'
 
 & $serverPath `
   -m $Model `
@@ -52,5 +53,4 @@ $templateKwargs = '{"enable_thinking":false}'
   --ctx-size $Ctx `
   --n-gpu-layers $Ngl `
   --jinja `
-  --cors-origins "*" `
-  --chat-template-kwargs $templateKwargs
+  --cors-origins "*"
