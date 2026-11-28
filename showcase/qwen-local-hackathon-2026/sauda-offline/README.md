@@ -7,11 +7,12 @@ in the sender's language.
 Qwen Local Hackathon 2026 · solo entry · repo:
 <https://github.com/jdecore/sauda-offline>
 
-> **Status: trained and evaluated on a free Colab Tesla T4 (577 s, 1.47 GiB peak).**
-> On the 60 held-out orders: **100% JSON-valid, 93.3% all-fields-exact, 99.1
-> micro-F1**. The before/after below is a real captured output. Laptop/phone
-> inference speed, the Hugging Face link and the public demo post are the remaining
-> human steps and are marked PENDING; nothing is invented.
+> **Status: trained and evaluated on a free Colab Tesla T4 (577 s, 1.47 GiB peak),
+> and run on a Windows laptop CPU.** On the 60 held-out orders: **100% JSON-valid,
+> 93.3% all-fields-exact, 99.1 micro-F1**; laptop smoke test 4/4 at **~49 tok/s**.
+> The before/after below is a real captured output. Phone inference, the Hugging
+> Face link and the public demo post are the remaining human steps and are marked
+> PENDING; nothing is invented.
 
 ## What it does
 
@@ -193,15 +194,16 @@ All 60 held-out orders, greedy decoding, thinking disabled.
 The Spanish gap is only `buyer_country` on 4 rows flipping `ES`/`MX`; those
 messages do not state the country. Every other Spanish field is correct.
 
-| Device | Quant | Generation | RAM |
-|---|---|---|---|
-| Colab T4 (training) | 4-bit LoRA | — | **1.47 GiB peak (GPU)** |
-| Laptop CPU | Q4_K_M | PENDING | PENDING |
-| Android / Termux | Q4_K_M | PENDING | PENDING |
+| Device | Quant | Prompt tok/s | Generation tok/s | RAM |
+|---|---|---|---|---|
+| Colab T4 (training) | 4-bit LoRA | — | — | **1.47 GiB peak (GPU)** |
+| Laptop · Ryzen 7 8845HS, Windows CPU | Q4_K_M | **371.9** | **49.3** (smoke 42.8–56.4) | **970 MiB** fresh |
+| Android / Termux | Q4_K_M | PENDING | PENDING | PENDING |
 
-Training memory is measured; inference speed and RSS still need the laptop/phone
-runs. For calibration, the organizer's own headline on the JSON-extractor recipe
-was **2/10 → 7/10 exact matches in 80 s on a T4**. Those are not Sauda's numbers.
+Laptop: llama.cpp b12823 CPU x64, `--ctx-size 2048`, `--n-gpu-layers 0`, thinking
+disabled; 4/4 schema-valid smoke orders. Phone is still pending Runbook F.
+For calibration, the organizer's own headline on the JSON-extractor recipe was
+**2/10 → 7/10 exact matches in 80 s on a T4**. Those are not Sauda's numbers.
 
 ## What we learned
 
@@ -229,9 +231,9 @@ was **2/10 → 7/10 exact matches in 80 s on a T4**. Those are not Sauda's numbe
 - Numbers written as words and dates without an explicit day are often left
   `null` rather than guessed. That is deliberate.
 - No RTL layout in v1; Urdu appears as message text only.
-- Training and evaluation are measured. Laptop/phone inference speed and RSS, the
-  public Hugging Face link and the demo post are **PENDING** the human run; this
-  entry is not submitted until they exist.
+- Training, evaluation and the laptop CPU run are measured. Phone inference speed
+  and RSS, the public Hugging Face link and the demo post are **PENDING** the human
+  run; this entry is not submitted until they exist.
 
 ## Team
 

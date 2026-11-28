@@ -13,9 +13,10 @@ Built for the **Qwen Local Hackathon 2026**.
 > Status: dataset, training, real held-out evaluation, app and run scripts are
 > complete. Training ran on a free Colab **Tesla T4** in **577 s**; on the 60
 > held-out orders the fine-tuned model is **100% JSON-valid, 93.3% all-fields-exact,
-> 99.1 micro-F1**. The GGUF and adapter are exported. Laptop/phone inference speed,
-> the Hugging Face repo and the demo post are the remaining human steps; anything
-> not measured yet is marked **PENDING**, never invented.
+> 99.1 micro-F1**. The GGUF and adapter are exported; the laptop run passes **4/4**
+> schema-valid orders at **~49 tok/s** on CPU. Phone speed, the Hugging Face repo
+> and the demo post are the remaining human steps; anything not measured yet is
+> marked **PENDING**, never invented.
 
 ---
 
@@ -161,11 +162,13 @@ Fine-tuned Sauda — exact match:
 | Device | Quant | Prompt tok/s | Generation tok/s | RAM |
 |---|---|---|---|---|
 | Colab T4 (training) | 4-bit LoRA | — | — | **1.47 GiB peak (GPU)** |
-| Laptop (CPU) | Q4_K_M | PENDING | PENDING | PENDING |
+| Laptop · Ryzen 7 8845HS, Windows CPU | Q4_K_M | **371.9** | **49.3** (smoke 42.8–56.4) | **970 MiB** fresh |
 | Android / Termux | Q4_K_M | PENDING | PENDING | PENDING |
 
-Training memory is measured. Inference speed and RSS need the laptop/phone runs
-(Runbooks E/F/H); they are **PENDING**, not estimated.
+Measured with llama.cpp **b12823** CPU x64, `--ctx-size 2048`, `--n-gpu-layers 0`,
+thinking disabled, one 73-token prompt / 119 generated tokens. Smoke test: 4/4
+schema-valid (Roman Urdu, Urdu, Chinese, Spanish). Phone inference is still
+**PENDING** (Runbook F), not estimated.
 
 For calibration: the organizer's own headline on the JSON-extractor recipe was
 **2/10 → 7/10 exact matches in 80 s on a T4** (not Sauda's numbers).
@@ -238,8 +241,8 @@ is not recoverable from the text. Those rows stay in the score; they are the who
 difference between 93.3% and 100% all-fields-exact. Real chats that mention the
 destination would not have this ambiguity, but this dataset does.
 
-Inference speed and RSS on laptop/phone are **PENDING** until Runbooks E/F/H; the
-GGUF exists but had not been downloaded to the laptop when this README was updated.
+Inference on the laptop is measured (above). Android/Termux speed and RSS are
+**PENDING** until Runbook F; they are not estimated.
 
 ## Sources and dates
 

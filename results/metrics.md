@@ -100,13 +100,25 @@ Fine-tuned Sauda (exact match):
 | Device | Quant | Prompt tok/s | Generation tok/s | RSS |
 |---|---|---|---|---|
 | Colab T4 (training) | 4-bit LoRA | — | — | 1.47 GiB peak (GPU) |
-| Laptop (CPU) | Q4_K_M | PENDING | PENDING | PENDING |
+| Laptop AMD Ryzen 7 8845HS, Windows, CPU build | Q4_K_M | **371.9** | **49.3** | **970 MiB** fresh; 1.24 GiB after repeated requests |
 | Android / Termux | Q4_K_M | PENDING | PENDING | PENDING |
 
-Training memory is measured. **Inference speed and RSS are not measured yet**:
-they require the laptop and phone runs (Runbooks E/F/H), and the GGUF download
-did not reach `Downloads` in this run. They will be filled from
-`scripts/bench_gguf.sh` / `scripts/smoke.ps1`, not estimated.
+Laptop details: llama.cpp **b12823** CPU x64 build, `--ctx-size 2048`,
+`--n-gpu-layers 0`, thinking disabled. Fresh server, one 73-token prompt,
+119 generated tokens. The 4-order smoke run generated at **42.8–56.4 tok/s**
+(median ~48). RSS is the Windows working set; it grows with the prompt cache.
+
+Laptop smoke test, real output (4/4 schema-valid):
+
+| Lang | Variety | Quantity | Unit |
+|---|---|---|---|
+| roman-urdu | 1121 steam | 500 | bori |
+| urdu | KSK-133 | 1000 | bori |
+| zh | IRRI-6 | 2 | container |
+| es | Super Basmati | 25 | MT |
+
+**Inference on Android/Termux is still not measured** (Runbook F). It will be
+filled from the same `scripts/smoke.sh`, not estimated.
 
 ## Artifacts
 
@@ -116,5 +128,5 @@ did not reach `Downloads` in this run. They will be filled from
 - `results/comparison.json` — all 60 prompts with reference, base and fine-tuned
   outputs, used to recompute every number above.
 - Adapter: `sauda-adapter.zip` (downloaded, not committed: 26 MB).
-- GGUF: `Qwen3.5-0.8B.Q4_K_M.gguf` (547 MB) — exported by the notebook; still to
-  be downloaded from Colab and uploaded to Hugging Face.
+- GGUF: `Qwen3.5-0.8B.Q4_K_M.gguf`, 547,308,512 bytes, verified in
+  `Downloads` and hard-linked to `models/` (gitignored).

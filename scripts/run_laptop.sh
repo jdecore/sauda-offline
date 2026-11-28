@@ -2,19 +2,21 @@
 # Run the Sauda GGUF on a laptop with llama.cpp.
 #
 # Usage:
-#   bash scripts/run_laptop.sh                       # ./sauda-q4_k_m.gguf
-#   bash scripts/run_laptop.sh /path/to/model.gguf   # explicit path
+#   bash scripts/run_laptop.sh                            # ./Qwen3.5-0.8B.Q4_K_M.gguf
+#   bash scripts/run_laptop.sh /path/to/model.gguf        # explicit path
 #   PORT=8080 HOST=0.0.0.0 bash scripts/run_laptop.sh
 #
 # Requires llama-server on PATH (brew install llama.cpp, the Windows release zip,
 # or a build from https://github.com/ggml-org/llama.cpp).
 set -euo pipefail
 
-MODEL="${1:-sauda-q4_k_m.gguf}"
+MODEL="${1:-Qwen3.5-0.8B.Q4_K_M.gguf}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-0.0.0.0}"
 CTX="${CTX:-2048}"
-NGL="${NGL:-99}"
+# 0 for the CPU build (measured: ~49 tok/s generation). Set NGL=99 only with a
+# GPU build and enough VRAM.
+NGL="${NGL:-0}"
 
 if ! command -v llama-server >/dev/null 2>&1; then
   echo "llama-server was not found on PATH." >&2

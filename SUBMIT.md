@@ -15,11 +15,13 @@ everything in section 0 first; then the human runs section 1.
 - [ ] `notebooks/train_sauda.ipynb` and `eval_sauda.ipynb` open in Colab without edits
 - [x] `results/metrics.md` contains **real** numbers from run `sauda-20261128-015105`
   (training + 60-order eval; evidence in `results/run.json` and `comparison.json`)
+- [x] GGUF present: `models/Qwen3.5-0.8B.Q4_K_M.gguf` (547,308,512 bytes, matches
+  `run.json`); laptop smoke test **4/4** at 49.3 tok/s
 - [ ] `showcase/qwen-local-hackathon-2026/sauda-offline/model.yaml`:
   - [ ] `model_link` = public Hugging Face repo (Runbook D)
   - [ ] `demo_video` = public LinkedIn/X post URL (after section 1.3)
   - [x] `before_after.prompt/base_output/finetuned_output` = real captured outputs
-  - [ ] `hardware_tested` = add laptop/phone once 1.4/1.5 run (T4 is already there)
+  - [ ] `hardware_tested` = phone pending; T4 + laptop already included
 - [x] Showcase `README.md` before/after + metrics tables updated from the same run
 - [ ] `git push` to <https://github.com/jdecore/sauda-offline> (public)
 - [ ] Hugging Face repo opens in incognito without login
@@ -86,20 +88,23 @@ Copy the public post URL.
 
 ✅ Paste it into `demo_video` in `model.yaml`.
 
-### 1.4 Laptop (30 min)
+### 1.4 Laptop — DONE 2026-11-27
 
-1. llama.cpp: macOS `brew install llama.cpp`; Windows: release zip
-   `...bin-win-cpu-x64.zip` from <https://github.com/ggml-org/llama.cpp/releases>;
-   Linux: build it.
-2. Move `Qwen3.5-0.8B.Q4_K_M.gguf` from `Downloads` somewhere stable.
-3. From the repo root:
-   `.\scripts\run_laptop.ps1 -Model path\to\Qwen3.5-0.8B.Q4_K_M.gguf`
-   (or `bash scripts/run_laptop.sh path/to/Qwen3.5-0.8B.Q4_K_M.gguf`).
-4. Check `http://127.0.0.1:8080` in the browser; paste one Roman Urdu order.
-5. `.\scripts\smoke.ps1` (or `bash scripts/smoke.sh`) → **4/4 valid JSON**.
-6. Run `bash scripts/bench_gguf.sh Qwen3.5-0.8B.Q4_K_M.gguf` and paste tok/s + RSS
-   into `results/metrics.md`, then copy the same numbers to `README.md` and the
-   showcase `README.md`.
+Ran with llama.cpp **b12823** CPU x64 and `--n-gpu-layers 0` on an AMD Ryzen 7
+8845HS (Windows, 8C/16T): **4/4 schema-valid** smoke orders, 49.3 tok/s
+generation (smoke 42.8–56.4), 371.9 prompt tok/s, 970 MiB RSS fresh, 1.24 GiB
+after repeated requests. Numbers are in `results/metrics.md`, `README.md` and the
+showcase.
+
+To reproduce:
+
+1. llama.cpp: `tools\llama-b12823\llama-server.exe` is already downloaded; or use
+   the release zip from <https://github.com/ggml-org/llama.cpp/releases>.
+2. From the repo root:
+   `.\scripts\run_laptop.ps1 -Model models\Qwen3.5-0.8B.Q4_K_M.gguf`
+3. `.\scripts\smoke.ps1` → **4/4 valid JSON** (it now sends the body as UTF-8;
+   Windows PowerShell 5.1 used to mangle Urdu/Chinese).
+4. `bash scripts/bench_gguf.sh Qwen3.5-0.8B.Q4_K_M.gguf` for tok/s + RSS.
 
 ### 1.5 Phone — the milestone (45–60 min)
 
@@ -121,10 +126,10 @@ router with no internet. Still valid, but say it honestly in the video.
 ### 1.6 Numbers — already done for training/eval
 
 1. **Done:** run `sauda-20261128-015105` measured base vs adapter on the 60
-   held-out orders. `results/metrics.md`, `results/run.json`,
-   `results/comparison.json` and the showcase tables hold those numbers.
-   `notebooks/eval_sauda.ipynb` is only needed to re-run the comparison later.
-2. **Remaining:** add laptop/phone tok/s + RSS from 1.4/1.5 to `results/metrics.md`,
+   held-out orders, and 1.4 measured laptop tok/s + RSS. `results/metrics.md`,
+   `results/run.json`, `results/comparison.json` and the showcase tables hold
+   those numbers.
+2. **Remaining:** phone tok/s + RSS from 1.5 → `results/metrics.md`,
    `README.md` and the showcase `README.md`.
 3. Re-run the validator; it should fail only on `model_link` and `demo_video`
    until Runbooks D/I fill them, then print `"passed": true` and `git push`.

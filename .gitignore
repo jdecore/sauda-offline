@@ -12,6 +12,9 @@ Thumbs.db
 *.safetensors
 adapter/
 keys/
+models/
+tools/
+logs/
 
 # Colab evidence stays in results/ (small JSON/MD), not large zips.
 run-evidence-*.zip

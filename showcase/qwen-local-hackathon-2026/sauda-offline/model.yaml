@@ -30,10 +30,11 @@ model_link: ''
 quantization: Q4_K_M GGUF, 547 MB (522 MiB; 547,308,512 bytes)
 runtime: llama.cpp
 hardware_tested: >-
-  NVIDIA Tesla T4 on free Colab: 2 epochs in 577.3 s, 1.47 GiB peak, and the
-  60-order base-vs-adapter evaluation. Laptop CPU and mid-range Android (Termux)
-  inference runs are still pending Runbook H; no GPU or cloud is used at
-  inference time.
+  Training and 60-order evaluation: NVIDIA Tesla T4 on free Colab, 2 epochs in
+  577.3 s, 1.47 GiB peak. Inference: AMD Ryzen 7 8845HS (8C/16T), Windows,
+  llama.cpp b12823 CPU build, 4/4 schema-valid smoke orders, 49.3 tok/s
+  generation, 970 MiB working set. Android/Termux is still pending Runbook F; no
+  GPU or cloud is used at inference time.
 demo_video: ''
 repo_link: https://github.com/jdecore/sauda-offline
 before_after:

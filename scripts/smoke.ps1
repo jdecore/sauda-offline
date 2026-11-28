@@ -16,7 +16,7 @@ try {
   Invoke-WebRequest -UseBasicParsing "$BaseUrl/health" -TimeoutSec 5 | Out-Null
 } catch {
   Write-Host "No llama-server at $BaseUrl." -ForegroundColor Red
-  Write-Host "Start it first: .\scripts\run_laptop.ps1 -Model sauda-q4_k_m.gguf"
+  Write-Host "Start it first: .\scripts\run_laptop.ps1 -Model Qwen3.5-0.8B.Q4_K_M.gguf"
   exit 1
 }
 
@@ -44,8 +44,11 @@ foreach ($name in $orders.Keys) {
   } | ConvertTo-Json -Depth 8
 
   try {
+    # Windows PowerShell 5.1 otherwise sends the JSON body in the legacy
+    # ANSI encoding, which turns Urdu/Chinese into "?" before the model sees it.
+    $bodyBytes = [System.Text.Encoding]::UTF8.GetBytes($body)
     $response = Invoke-RestMethod -Method Post -Uri "$BaseUrl/v1/chat/completions" `
-      -ContentType "application/json" -Body $body -TimeoutSec 60
+      -ContentType "application/json; charset=utf-8" -Body $bodyBytes -TimeoutSec 120
     $content = $response.choices[0].message.content
     $parsed = $content | ConvertFrom-Json
 

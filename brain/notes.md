@@ -47,6 +47,12 @@
   whose text does not state the country). `results/` holds run.json,
   comparison.json, metrics_pre_export.md; `results/metrics.md` is written from them.
 - 2026-11-27 — GGUF exported as `Qwen3.5-0.8B.Q4_K_M.gguf` (547,308,512 bytes,
-  522 MiB), but the browser only delivered `sauda-adapter.zip` and
-  `run-evidence.zip` to Downloads. Re-run Colab cell 15 to fetch the GGUF; do not
-  claim laptop/phone speed until 1.4/1.5 actually run.
+  522 MiB); found later in Downloads as `Qwen3.5-0.8B.Q4_K_M (1).gguf` and
+  hard-linked to gitignored `models/`. Phone run still pending.
+- 2026-11-27 — Laptop run (llama.cpp b12823 CPU x64, Ryzen 7 8845HS, ctx 2048,
+  ngl 0): smoke **4/4** schema-valid; 49.3 tok/s generation (42.8–56.4 in smoke),
+  371.9 prompt tok/s, 970 MiB RSS fresh. Bug found and fixed in `smoke.ps1`:
+  Windows PowerShell 5.1 sends a string body in legacy ANSI, so Urdu/Chinese
+  became `?` and the model misread `lang`; now the body is UTF-8 bytes with
+  `charset=utf-8`. `run_laptop.*` defaults now use the real GGUF filename and
+  `ngl=0` for CPU builds.

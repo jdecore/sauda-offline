@@ -5,7 +5,7 @@
 # with the Sauda flags, benchmarks, then stops it.
 set -euo pipefail
 
-MODEL="${1:-sauda-q4_k_m.gguf}"
+MODEL="${1:-Qwen3.5-0.8B.Q4_K_M.gguf}"
 PORT="${2:-8080}"
 BASE="http://127.0.0.1:${PORT}"
 SYSTEM='You are Sauda. Extract the rice-trade order. Output ONLY valid JSON matching the schema. null for missing fields. Never invent values.'
