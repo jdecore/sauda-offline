@@ -17,11 +17,16 @@ param(
   [int]$Ngl = 0
 )
 
-$server = Get-Command llama-server -ErrorAction SilentlyContinue
-if (-not $server) {
-  Write-Host "llama-server.exe was not found on PATH." -ForegroundColor Red
+$serverPath = (Get-Command llama-server -ErrorAction SilentlyContinue).Source
+if (-not $serverPath) {
+  # Local CPU build downloaded by the agent (gitignored).
+  $local = Join-Path $PSScriptRoot "..\tools\llama-b12823\llama-server.exe"
+  if (Test-Path $local) { $serverPath = (Resolve-Path $local).Path }
+}
+if (-not $serverPath) {
+  Write-Host "llama-server.exe was not found on PATH or in tools\llama-b12823." -ForegroundColor Red
   Write-Host "Download the Windows release zip from github.com/ggml-org/llama.cpp/releases"
-  Write-Host "and add its folder to PATH, then reopen PowerShell."
+  Write-Host "and add its folder to PATH, or extract it to tools\llama-b12823."
   exit 1
 }
 if (-not (Test-Path $Model)) {
@@ -40,7 +45,7 @@ Write-Host ""
 # Single-quoted JSON so PowerShell passes it to llama-server unchanged.
 $templateKwargs = '{"enable_thinking":false}'
 
-& $server.Source `
+& $serverPath `
   -m $Model `
   --host $HostAddress `
   --port $Port `

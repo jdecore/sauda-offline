@@ -18,12 +18,19 @@ CTX="${CTX:-2048}"
 # GPU build and enough VRAM.
 NGL="${NGL:-0}"
 
+SERVER_BIN="llama-server"
 if ! command -v llama-server >/dev/null 2>&1; then
-  echo "llama-server was not found on PATH." >&2
-  echo "  macOS:   brew install llama.cpp" >&2
-  echo "  Windows: download the ...bin-win-cpu-x64.zip from github.com/ggml-org/llama.cpp/releases" >&2
-  echo "  Linux:   build from github.com/ggml-org/llama.cpp" >&2
-  exit 1
+  # Local build downloaded by the agent (gitignored).
+  LOCAL_SERVER="$(cd "$(dirname "$0")/.." && pwd)/tools/llama-b12823/llama-server"
+  if [ -x "$LOCAL_SERVER" ]; then
+    SERVER_BIN="$LOCAL_SERVER"
+  else
+    echo "llama-server was not found on PATH." >&2
+    echo "  macOS:   brew install llama.cpp" >&2
+    echo "  Windows: download the ...bin-win-cpu-x64.zip from github.com/ggml-org/llama.cpp/releases" >&2
+    echo "  Linux:   build from github.com/ggml-org/llama.cpp" >&2
+    exit 1
+  fi
 fi
 
 if [ ! -f "$MODEL" ]; then
@@ -43,7 +50,7 @@ echo
 # enable_thinking=false is honored instead of a hard-coded legacy template.
 # --cors-origins '*' is the current default; it is explicit so older builds
 # behave the same for the browser app.
-exec llama-server \
+exec "$SERVER_BIN" \
   -m "$MODEL" \
   --host "$HOST" \
   --port "$PORT" \
