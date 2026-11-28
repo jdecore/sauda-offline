@@ -26,7 +26,7 @@ dataset:
     split is disjoint from train/valid by prompt.
   size: 1000
   link: https://github.com/jdecore/sauda-offline/blob/main/data/train.jsonl
-model_link: ''
+model_link: https://huggingface.co/giove7/sauda-qwen3.5-0.8b-rice-trade
 quantization: Q4_K_M GGUF, 547 MB (522 MiB; 547,308,512 bytes)
 runtime: llama.cpp
 hardware_tested: >-

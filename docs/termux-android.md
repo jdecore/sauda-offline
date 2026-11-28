@@ -1,12 +1,20 @@
-# Run Sauda on Android with Termux (fully offline)
+# Run Sauda on Android (APK + Termux, fully offline)
 
-Target: a mid-range Android phone, **airplane mode on**, 0.58 GB Q4_K_M model,
-no account, no cloud. The browser talks to `llama-server` on `127.0.0.1`.
+Target: a mid-range Android phone, **airplane mode on**, 547 MB Q4_K_M model,
+no account, no cloud. The installed **NSH APK** talks to `llama-server` on
+`127.0.0.1:8080`, both on the same phone.
+
+Two pieces, both on the phone:
+
+| Piece | What it is | Where it comes from |
+|---|---|---|
+| `Sauda.apk` | the NSH app (arm64-v8a + armeabi-v7a, debug-signed) | `nsh package --target android` on the laptop, copied to the phone |
+| `llama-server` | the model engine, compiled in Termux | this guide, step 2 |
 
 If the llama.cpp build fails after 45 minutes, use the fallback at the bottom:
-model on the laptop + phone browser over a Wi-Fi router with **no internet**.
-That still satisfies "no network leaves the room", but the stronger demo is the
-phone-only one.
+model on the laptop + the same APK (or phone browser) over a Wi-Fi router with
+**no internet**. That still satisfies "no network leaves the room", but the
+stronger demo is the phone-only one.
 
 ---
 
@@ -47,24 +55,24 @@ With internet **on** (this is the only download):
 
 ```bash
 mkdir -p ~/sauda && cd ~/sauda
-curl -L -o sauda-q4_k_m.gguf \
-  "https://huggingface.co/YOUR-USER/sauda-qwen3.5-0.8b-rice-trade/resolve/main/sauda-q4_k_m.gguf"
-ls -lh sauda-q4_k_m.gguf     # ~0.58 GB
+curl -L -o Qwen3.5-0.8B.Q4_K_M.gguf \
+  "https://huggingface.co/YOUR-USER/sauda-qwen3.5-0.8b-rice-trade/resolve/main/Qwen3.5-0.8B.Q4_K_M.gguf"
+ls -l Qwen3.5-0.8B.Q4_K_M.gguf    # 547308512 bytes
 ```
 
-Replace `YOUR-USER` with the real Hugging Face account (Runbook D). If the repo
-uses another filename, use that name in the next command.
+Replace `YOUR-USER` with the real Hugging Face account (Runbook D).
 
 ## 4. Start the model
 
 ```bash
 cd ~/llama.cpp
 ./build/bin/llama-server \
-  -m ~/sauda/sauda-q4_k_m.gguf \
+  -m ~/sauda/Qwen3.5-0.8B.Q4_K_M.gguf \
   --host 127.0.0.1 --port 8080 \
   --ctx-size 1024 \
   --threads 4 \
   --jinja \
+  --cors-origins '*' \
   --chat-template-kwargs '{"enable_thinking":false}'
 ```
 
