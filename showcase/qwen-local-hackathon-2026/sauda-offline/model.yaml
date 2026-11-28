@@ -35,7 +35,7 @@ hardware_tested: >-
   llama.cpp b12823 CPU build, 4/4 schema-valid smoke orders, 49.3 tok/s
   generation, 970 MiB working set. Android/Termux is still pending Runbook F; no
   GPU or cloud is used at inference time.
-demo_video: ''
+demo_video: https://lnkd.in/p/e3qM2E4P
 repo_link: https://github.com/jdecore/sauda-offline
 before_after:
   prompt: |-
