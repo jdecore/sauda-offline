@@ -3,6 +3,7 @@
   "id": "com.sauda.offline",
   "version": "1.0.0",
   "build": 1,
+  "icon": "assets/logo.png",
   "appearance": "dark",
   "window": {
     "title": "Sauda — offline rice orders",

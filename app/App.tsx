@@ -1,5 +1,6 @@
-import { Clipboard, mount, Scroll, signal, Storage, Text, View } from "nsh";
+import { Clipboard, Image, mount, Scroll, signal, Storage, Text, View } from "nsh";
 import { Input } from "nsh/base";
+import logo from "./assets/logo.png";
 import { DEFAULT_BASE_URL, parseWithModel } from "./lib/api";
 import { MOCK_SAMPLES, delay, parseMock } from "./lib/mock";
 import { Order } from "./lib/order";
@@ -11,11 +12,11 @@ type Tab = "parse" | "varieties";
 type StatusTone = "idle" | "ok" | "error";
 
 const INK = "#F6F2E7";
-const MUTED = "#8C9A92";
-const GOLD = "#C39B5F";
-const GREEN = "#0E1712";
-const CARD = "#111C16";
-const BORDER = "#2A3D33";
+const MUTED = "#9AB5A8";
+const GOLD = "#C8A96A";
+const GREEN = "#0B2920";
+const CARD = "#11362A";
+const BORDER = "#245744";
 
 function TabButton(props: { label: string; active: boolean; onPress: () => void }) {
   return (
@@ -174,9 +175,7 @@ function App() {
       <View class="flex-1 w-full max-w-[720px] px-4 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         <View class="flex-row items-center justify-between pt-4 pb-3">
           <View class="flex-row items-center gap-3">
-            <View class="h-10 w-10 items-center justify-center rounded-2xl bg-[#C39B5F]">
-              <Text class="text-[17px] font-bold text-[#14100A]">S</Text>
-            </View>
+            <Image src={logo} class="h-11 w-11 rounded-2xl border border-[#C8A96A]" />
             <View class="flex-col">
               <Text class="text-[20px] font-bold tracking-[-0.01em] text-[#F6F2E7]">Sauda</Text>
               <Text class="text-[11px] text-[#8C9A92]">The bazaar never goes offline.</Text>

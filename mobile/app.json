@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Sauda Offline",
+    "slug": "sauda-offline",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0B2920"
+    },
+    "android": {
+      "package": "com.sauda.offline",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0B2920"
+      }
+    },
+    "plugins": [
+      "llama.rn"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "23f42757-b4f2-4c8e-b98a-8670c44b3563"
+      }
+    },
+    "owner": "giove1"
+  }
+}
